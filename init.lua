@@ -201,4 +201,4 @@ end
 
 
 
-print (S("[MOD] Mobs Redo Animals loaded"))
+print ("[MOD] Wilhelmines Animal World loaded")

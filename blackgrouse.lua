@@ -16,11 +16,10 @@ stepheight = 2,
 	collisionbox = {-0.4, -0.01, -0.3, 0.4, 0.8, 0.4},
 	visual = "mesh",
 	mesh = "Blackgrouse.b3d",
-	textures = {
+	textures = animalworld.multiply_texture({
 		{"textureblackgrouse.png"}, 
 		{"textureblackgrouse2.png"}, 
-
-	},
+	}, 20),
 	child_texture = {
 		{"textureblackgrousechick.png"},
 	},

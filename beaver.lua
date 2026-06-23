@@ -102,7 +102,8 @@ minetest.register_node("animalworld:beaver_nest", {
 	_mcl_blast_resistance = 1,
 	sounds = animalworld.sounds.node_sound_wood_defaults(),
 })
-
+if core.get_modpath("naturalbiomes") then
+	
 	minetest.register_decoration({
 		name = "animalworld:beavernest",
 		deco_type = "schematic",
@@ -120,3 +121,4 @@ minetest.register_node("animalworld:beaver_nest", {
 		spawn_by = "naturalbiomes:alderswamp_litter",
 		num_spawn_by = 8,
 	})
+end
