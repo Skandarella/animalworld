@@ -16,9 +16,7 @@ mobs:register_mob("animalworld:anteater", {
 	collisionbox = {-0.5, -0.01, -0.5, 0.5, 0.95, 0.5},
 	visual = "mesh",
 	mesh = "Anteater.b3d",
-	textures = {
-		{"textureanteater.png"},
-	},
+	textures = animalworld.multiply_texture("textureanteater.png", 14),
 	makes_footstep_sound = true,
 	sounds = {
 

@@ -16,10 +16,8 @@ mobs:register_mob("animalworld:snail", {
 	collisionbox = {-0.2, -0.01, -0.2, 0.2, 0.3, 0.2},
 	visual = "mesh",
 	mesh = "Snail.b3d",
-	textures = {
-		{"texturesnail.png"},
-	},
-	makes_footstep_sound = true,
+	textures = animalworld.multiply_texture("texturesnail.png", 10),
+	makes_footstep_sound = false,
 	sounds = {
 	},
 	walk_velocity = 0.2,

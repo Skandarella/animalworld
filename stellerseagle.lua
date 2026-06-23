@@ -16,9 +16,7 @@ stepheight = 3,
 	visual = "mesh",
 	mesh = "Stellerseagle.b3d",
 	visual_size = {x = 1.0, y = 1.0},
-	textures = {
-		{"texturestellerseagle.png"},
-	},
+	textures = animalworld.multiply_texture("texturestellerseagle.png", 18),
 	sounds = {
 		random = "animalworld_stellerseagle",
                 attack = "animalworld_stellerseagle2",

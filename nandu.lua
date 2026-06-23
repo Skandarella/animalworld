@@ -18,14 +18,8 @@ stepheight = 1,
 	collisionbox = {-0.4, -0.01, -0.3, 0.4, 0.8, 0.4},
 	visual = "mesh",
 	mesh = "Nandu.b3d",
-	textures = {
-		{"texturenandu.png"}, -- white
-		{"texturenandu.png"},
-		{"texturenandu.png"},
-	},
-	child_texture = {
-		{"texturenandubaby.png"},
-	},
+	textures = animalworld.multiply_texture("texturenandu.png", 16),
+	child_texture = animalworld.multiply_texture("texturenandu.png", 16),
 	makes_footstep_sound = true,
 	walk_velocity = 0.7,
 	run_velocity = 3,

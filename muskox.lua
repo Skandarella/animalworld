@@ -17,9 +17,7 @@ mobs:register_mob("animalworld:muskox", {
 	collisionbox = {-0.5, -0.01, -0.5, 0.5, 1.4, 0.5},
 	visual = "mesh",
 	mesh = "Muskox.b3d",
-	textures = {
-		{"texturemuskox.png"},
-	},
+	textures = animalworld.multiply_texture("texturemuskox.png", 16),
 	makes_footstep_sound = true,
 	sounds = {
 		random = "animalworld_muskox",

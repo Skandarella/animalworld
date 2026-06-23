@@ -14,11 +14,8 @@ stepheight = 3,
 	visual = "mesh",
 	mesh = "Frog.b3d",
 	drawtype = "front",
-	textures = {
-		{"texturefrog.png"},
-
-	},
-sounds = {
+	textures = animalworld.multiply_texture("texturefrog.png", 17),
+	sounds = {
 		random = "animalworld_frog",},
 	makes_footstep_sound = true,
 	walk_velocity = 2,

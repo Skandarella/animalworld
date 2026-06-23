@@ -14,9 +14,7 @@ mobs:register_mob("animalworld:termite", {
 	visual = "mesh",
 	mesh = "Termite.b3d",
 	visual_size = {x = 1, y = 1},
-	textures = {
-		{"texturetermite.png"},
-	},
+	textures = animalworld.multiply_texture("texturetermite.png", 13),
 	sounds = {
 		random = "animalworld_termite",
 		attack = "animalworld_termite",

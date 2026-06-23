@@ -15,9 +15,7 @@ mobs:register_mob("animalworld:treelobster", {
 	collisionbox = {-0.3, -0.01, -0.3, 0.3, 0.3, 0.3},
 	visual = "mesh",
 	mesh = "Treelobster.b3d",
-	textures = {
-		{"texturetreelobster.png"},
-	},
+	textures = animalworld.multiply_texture("texturetreelobster.png", 18),
 	makes_footstep_sound = true,
 	sounds = {
 	},

@@ -15,10 +15,7 @@ mobs:register_mob("animalworld:yak", {
 	collisionbox = {-0.5, -0.01, -0.5, 0.5, 1.0, 0.5},
 	visual = "mesh",
 	mesh = "Yak.b3d",
-	textures = {
-		{"textureyak.png"},
-		{"textureyak.png"},
-	},
+	textures = animalworld.multiply_texture("textureyak.png", 13),
 	makes_footstep_sound = true,
 	sounds = {
 		random = "animalworld_yak",

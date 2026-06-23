@@ -13,11 +13,9 @@ stepheight = 2,
 	armor = 100,
 	collisionbox = {-0.8, -0.01, -0.8, 0.8, 1.2, 0.8},
 	visual = "mesh",
-	mesh = "HippoNEW.b3d",
+	mesh = "HippoNEW.b3d",   -- Hippo2 has 8 meshes, HippoNEW has 14
 	visual_size = {x = 1.0, y = 1.0},
-	textures = {
-		{"texturehippoNEW.png"},
-	},
+	textures = animalworld.multiply_texture("texturehippoNEW.png", 14),
 	sounds = {
 		random = "animalworld_hippo",
 		attack = "animalworld_hippo",

@@ -15,9 +15,7 @@ stepheight = 6,
 	visual = "mesh",
 	mesh = "Toucan.b3d",
 	visual_size = {x = 1.0, y = 1.0},
-	textures = {
-		{"texturetoucan.png"},
-	},
+	textures = animalworld.multiply_texture("texturetoucan.png", 12),
 	sounds = {
 		random = "animalworld_toucan",
 	},

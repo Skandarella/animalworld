@@ -16,9 +16,7 @@ mobs:register_mob("animalworld:nymph", {
 	collisionbox = {-0.2, -0.01, -0.2, 0.2, 0.2, 0.2},
 	visual = "mesh",
 	mesh = "Nymph.b3d",
-	textures = {
-		{"texturenymph.png"},
-	},
+	textures = animalworld.multiply_texture("texturenymph.png", 15),
 	makes_footstep_sound = false,
 	sounds = {
 	},

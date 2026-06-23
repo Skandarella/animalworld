@@ -16,9 +16,7 @@ stepheight = 4,
 	visual = "mesh",
 	mesh = "Spider.b3d",
 	visual_size = {x = 0.1, y = 0.1},
-	textures = {
-		{"texturespider.png"},
-	},
+	textures = animalworld.multiply_texture("texturespider.png", 35),
 	sounds = {
 		random = "animalworld_spider",
 		attack = "animalworld_spider",

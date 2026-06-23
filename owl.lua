@@ -16,9 +16,7 @@ stepheight = 3,
 	visual = "mesh",
 	mesh = "Owl.b3d",
 	visual_size = {x = 1.0, y = 1.0},
-	textures = {
-		{"textureowl.png"},
-	},
+	textures = animalworld.multiply_texture("textureowl.png", 14),
 	sounds = {
 		random = "animalworld_owl",
 	},

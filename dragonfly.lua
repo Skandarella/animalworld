@@ -16,9 +16,7 @@ stepheight = 3,
 	visual = "mesh",
 	mesh = "Dragonfly.b3d",
 	visual_size = {x = 1.0, y = 1.0},
-	textures = {
-		{"texturedragonfly.png"},
-	},
+	textures = animalworld.multiply_texture("texturedragonfly.png", 14),
 	sounds = {
 		random = "animalworld_dragonfly",
 	},

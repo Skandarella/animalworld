@@ -15,9 +15,7 @@ mobs:register_mob("animalworld:notoptera", {
 	collisionbox = {-0.3, -0.01, -0.2, 0.3, 0.3, 0.2},
 	visual = "mesh",
 	mesh = "Notoptera.b3d",
-	textures = {
-		{"texturenotoptera.png"},
-	},
+	textures = animalworld.multiply_texture("texturenotoptera.png", 23),
 	makes_footstep_sound = true,
 	sounds = {
 	},

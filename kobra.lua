@@ -22,9 +22,7 @@ stepheight = 2,
 	visual = "mesh",
 	mesh = "Kobra.b3d",
 	visual_size = {x = 0.3, y = 0.3},
-	textures = {
-		{"texturekobra.png"},
-	},
+	textures = animalworld.multiply_texture("texturekobra.png", 15),
 	sounds = {
 		random = "animalworld_kobra",
 		attack = "animalworld_kobra",

@@ -15,9 +15,7 @@ stepheight = 3,
 	visual = "mesh",
 	mesh = "Bat.b3d",
 	visual_size = {x = 1.0, y = 1.0},
-	textures = {
-		{"texturebat.png"},
-	},
+	textures = animalworld.multiply_texture("texturebat.png", 11),
 	sounds = {
 		random = "animalworld_bat",
 	},

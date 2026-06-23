@@ -15,9 +15,7 @@ stepheight = 3,
 	visual = "mesh",
 	mesh = "Locust.b3d",
 	visual_size = {x = 1.0, y = 1.0},
-	textures = {
-		{"texturelocust.png"},
-	},
+	textures = animalworld.multiply_texture("texturelocust.png", 18),
 	sounds = {
 		random = "animalworld_locust",
 		distance = 16,

@@ -17,9 +17,7 @@ mobs:register_mob("animalworld:camel", {
 	collisionbox = {-0.7, -0.01, -0.7, 0.7, 2, 0.7},
 	visual = "mesh",
 	mesh = "Camel.b3d",
-	textures = {
-		{"texturecamel.png"},
-	},
+	textures = animalworld.multiply_texture("texturecamel.png", 16),
 	makes_footstep_sound = true,
 	sounds = {
 		random = "animalworld_camel",

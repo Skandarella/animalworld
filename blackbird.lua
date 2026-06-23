@@ -15,9 +15,7 @@ stepheight = 3,
 	visual = "mesh",
 	mesh = "Blackbird.b3d",
 	visual_size = {x = 1.0, y = 1.0},
-	textures = {
-		{"textureblackbird.png"},
-	},
+	textures = animalworld.multiply_texture("textureblackbird.png", 11),
 	sounds = {
 		random = "animalworld_blackbird",
 	},
