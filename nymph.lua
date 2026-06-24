@@ -1,3 +1,4 @@
+
 local S = minetest.get_translator("animalworld")
 
 mobs:register_mob("animalworld:nymph", {
@@ -18,28 +19,46 @@ mobs:register_mob("animalworld:nymph", {
 	mesh = "Nymph.b3d",
 	textures = animalworld.multiply_texture("texturenymph.png", 15),
 	makes_footstep_sound = false,
-	sounds = {
-	},
 	walk_velocity = 0.6,
 	run_velocity = 2,
 	runaway = true,
-        runaway_from = {"animalworld:bear", "animalworld:crocodile", "animalworld:tiger", "animalworld:spider", "animalworld:spidermale", "animalworld:shark", "animalworld:hyena", "animalworld:kobra", "animalworld:monitor", "animalworld:snowleopard", "animalworld:volverine", "livingfloatlands:deinotherium", "livingfloatlands:carnotaurus", "livingfloatlands:lycaenops", "livingfloatlands:smilodon", "livingfloatlands:tyrannosaurus", "livingfloatlands:velociraptor", "animalworld:divingbeetle", "animalworld:scorpion", "animalworld:polarbear", "animalworld:leopardseal", "animalworld:stellerseagle", "player", "animalworld:wolf", "animalworld:panda", "animalworld:stingray", "marinaramobs:jellyfish", "marinaramobs:octopus", "livingcavesmobs:biter", "livingcavesmobs:flesheatingbacteria"},
-	jump = false,
+	runaway_from = {
+		"animalworld:bear", "animalworld:crocodile", "animalworld:tiger",
+		"animalworld:spider", "animalworld:spidermale", "animalworld:shark",
+		"animalworld:hyena", "animalworld:kobra", "animalworld:monitor",
+		"animalworld:snowleopard", "animalworld:volverine",
+		"livingfloatlands:deinotherium", "livingfloatlands:carnotaurus",
+		"livingfloatlands:lycaenops", "livingfloatlands:smilodon",
+		"livingfloatlands:tyrannosaurus", "livingfloatlands:velociraptor",
+		"animalworld:divingbeetle", "animalworld:scorpion", "animalworld:polarbear",
+		"animalworld:leopardseal", "animalworld:stellerseagle", "player",
+		"animalworld:wolf", "animalworld:panda", "animalworld:stingray",
+		"marinaramobs:jellyfish", "marinaramobs:octopus", "livingcavesmobs:biter",
+		"livingcavesmobs:flesheatingbacteria"
+	},
 	jump_height = 3,
 	pushable = true,
 	view_range = 6,
-        stay_near = {{"marinara:sand_with_alage", "mcl_flowers:waterlily", "mcl_ocean:seagrass:sand", "mcl_core:reeds", "marinara:sand_with_seagrass", "default:sand_with_kelp", "marinara:sand_with_kelp", "marinara:reed_root", "flowers:waterlily_waving", "naturalbiomes:waterlily", "default:clay"}, 4},
+	stay_near = {
+		{
+			"marinara:sand_with_alage", "mcl_flowers:waterlily",
+			"mcl_ocean:seagrass:sand", "mcl_core:reeds", "marinara:sand_with_seagrass",
+			"default:sand_with_kelp", "marinara:sand_with_kelp", "marinara:reed_root",
+			"flowers:waterlily_waving", "naturalbiomes:waterlily", "default:clay"
+		}, 4
+	},
 	drops = {
 		{name = "animalworld:fishfood", chance = 1, min = 0, max = 2},
 	},
-	fly_in = {"default:water_source", "default:river_water_source", "default:water_flowing", "default:river_water_flowing", "mcl_core:water_source", "mcl_core:water_flowing"},
+	fly_in = {
+		"default:water_source", "default:river_water_source", "default:water_flowing",
+		"default:river_water_flowing", "mcl_core:water_source", "mcl_core:water_flowing"
+	},
 	floats = 0,
 	fly = true,
-	follow = {
-	},
 	water_damage = 0,
 	lava_damage = 5,
-        air_damage = 1,
+	air_damage = 1,
 	light_damage = 0,
 	fear_height = 2,
 	animation = {
@@ -54,6 +73,7 @@ mobs:register_mob("animalworld:nymph", {
 		die_loop = false,
 		die_rotate = true,
 	},
+
 	on_rightclick = function(self, clicker)
 
 		if mobs:feed_tame(self, clicker, 8, true, true) then return end
@@ -64,23 +84,25 @@ mobs:register_mob("animalworld:nymph", {
 
 
 if not mobs.custom_spawn_animalworld then
-mobs:spawn({
-	name = "animalworld:nymph",
-	nodes = {"mcl_core:water_source", "default:water_source", "default:river_water_source", "mcl_core:water_source", "mcl_core:water_flowing"},
-	neighbors = {"flowers:waterlily_waving", "mcl_flowers:waterlily"},
-	min_light = 0,
-	interval = 30,
-	active_object_count = 2,
-	chance = 500, -- 15000
-	min_height = -10,
-	max_height = 30,
-})
+	mobs:spawn({
+		name = "animalworld:nymph",
+		nodes = {
+			"mcl_core:water_source", "default:water_source", "default:river_water_source",
+			"mcl_core:water_source", "mcl_core:water_flowing"
+		},
+		neighbors = {"flowers:waterlily_waving", "mcl_flowers:waterlily"},
+		min_light = 0,
+		interval = 30,
+		active_object_count = 2,
+		chance = 500,
+		min_height = -10,
+		max_height = 30,
+	})
 end
+
 
 mobs:register_egg("animalworld:nymph", S("Dragonfly Nymph"), "anymph.png")
 
-
-mobs:alias_mob("animalworld:nymph", "animalworld:nymph") -- compatibility
 
 minetest.register_craftitem("animalworld:fishfood", {
 	description = S("Fish Food"),

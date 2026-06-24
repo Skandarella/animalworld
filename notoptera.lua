@@ -1,3 +1,4 @@
+
 local S = minetest.get_translator("animalworld")
 
 mobs:register_mob("animalworld:notoptera", {
@@ -21,14 +22,37 @@ mobs:register_mob("animalworld:notoptera", {
 	},
 	walk_velocity = 0.5,
 	run_velocity = 1,
-        walk_chance = 50,
+	walk_chance = 50,
 	runaway = true,
-        runaway_from = {"animalworld:bear", "animalworld:crocodile", "animalworld:tiger", "animalworld:spider", "animalworld:spidermale", "animalworld:shark", "animalworld:hyena", "animalworld:kobra", "animalworld:monitor", "animalworld:snowleopard", "animalworld:volverine", "livingfloatlands:deinotherium", "livingfloatlands:carnotaurus", "livingfloatlands:lycaenops", "livingfloatlands:smilodon", "livingfloatlands:tyrannosaurus", "livingfloatlands:velociraptor", "animalworld:divingbeetle", "animalworld:scorpion", "animalworld:polarbear", "animalworld:leopardseal", "animalworld:stellerseagle", "player", "animalworld:wolf", "animalworld:panda", "animalworld:stingray", "marinaramobs:jellyfish", "marinaramobs:octopus", "livingcavesmobs:biter", "livingcavesmobs:flesheatingbacteria"},
-	jump = true,
+	runaway_from = {
+		"animalworld:bear", "animalworld:crocodile", "animalworld:tiger",
+		"animalworld:spider", "animalworld:spidermale", "animalworld:shark",
+		"animalworld:hyena", "animalworld:kobra", "animalworld:monitor",
+		"animalworld:snowleopard", "animalworld:volverine",
+		"livingfloatlands:deinotherium", "livingfloatlands:carnotaurus",
+		"livingfloatlands:lycaenops", "livingfloatlands:smilodon",
+		"livingfloatlands:tyrannosaurus", "livingfloatlands:velociraptor",
+		"animalworld:divingbeetle", "animalworld:scorpion", "animalworld:polarbear",
+		"animalworld:leopardseal", "animalworld:stellerseagle", "player",
+		"animalworld:wolf", "animalworld:panda", "animalworld:stingray",
+		"marinaramobs:jellyfish", "marinaramobs:octopus", "livingcavesmobs:biter",
+		"livingcavesmobs:flesheatingbacteria"
+	},
 	jump_height = 6,
 	pushable = true,
-        stay_near = {{"default:pine_needles", "mcl_flowers:double:fern", "mcl_flowers:tallgrass", "animalworld:animalworld_tundrashrub5", "animalworld:animalworld_tundrashrub1", "animalworld:animalworld_tundrashrub2", "animalworld:animalworld_tundrashrub3", "animalworld:animalworld_tundrashrub4"}, 4},
-	follow = {"default:junglegrass", "mcl_flowers:tallgrass", "default:dry_shrub", "default:blueberry_bush_leaves", "default:grass", "farming:cabbage_6", "farming:lettuce_5", "farming:beetroot_5", "flowers:dandelion_yellow"},
+	stay_near = {
+		{
+			"default:pine_needles", "mcl_flowers:double:fern", "mcl_flowers:tallgrass",
+			"animalworld:animalworld_tundrashrub5", "animalworld:animalworld_tundrashrub1",
+			"animalworld:animalworld_tundrashrub2", "animalworld:animalworld_tundrashrub3",
+			"animalworld:animalworld_tundrashrub4"
+		}, 4
+	},
+	follow = {
+		"default:junglegrass", "mcl_flowers:tallgrass", "default:dry_shrub",
+		"default:blueberry_bush_leaves", "default:grass", "farming:cabbage_6",
+		"farming:lettuce_5", "farming:beetroot_5", "flowers:dandelion_yellow"
+	},
 	view_range = 5,
 	drops = {
 		{name = "animalworld:notoptera", chance = 1, min = 1, max = 1},
@@ -36,7 +60,7 @@ mobs:register_mob("animalworld:notoptera", {
 	floats = 0,
 	water_damage = 2,
 	lava_damage = 5,
-        air_damage = 0,
+	air_damage = 0,
 	light_damage = 0,
 	fear_height = 3,
 	animation = {
@@ -53,6 +77,7 @@ mobs:register_mob("animalworld:notoptera", {
 		die_loop = false,
 		die_rotate = true,
 	},
+
 	on_rightclick = function(self, clicker)
 
 		if mobs:feed_tame(self, clicker, 8, true, true) then return end
@@ -61,25 +86,30 @@ mobs:register_mob("animalworld:notoptera", {
 	end,
 })
 
+
 if not mobs.custom_spawn_animalworld then
-mobs:spawn({
-	name = "animalworld:notoptera",
-	nodes = {"default:permafrost", "default:permafrost_with_moss", "mcl_core:snow"},
-	neighbors = {"animalworld:animalworld_tundrashrub1", "mcl_core:sprucetree", "animalworld:animalworld_tundrashrub2", "animalworld:animalworld_tundrashrub3", "animalworld:animalworld_tundrashrub4"},
-	min_light = 0,
-	interval = 30,
-	chance = 1000, -- 15000
-	active_object_count = 4,
-	min_height = 5,
-	max_height = 60,
-	day_toggle = true,
-})
+	mobs:spawn({
+		name = "animalworld:notoptera",
+		nodes = {"default:permafrost", "default:permafrost_with_moss", "mcl_core:snow"},
+		neighbors = {
+			"animalworld:animalworld_tundrashrub1", "mcl_core:sprucetree",
+			"animalworld:animalworld_tundrashrub2",
+			"animalworld:animalworld_tundrashrub3",
+			"animalworld:animalworld_tundrashrub4"
+		},
+		min_light = 0,
+		interval = 30,
+		chance = 1000,
+		active_object_count = 4,
+		min_height = 5,
+		max_height = 60,
+		day_toggle = true,
+	})
 end
+
 
 mobs:register_egg("animalworld:notoptera", S("Notoptera"), "anotoptera.png")
 
-
-mobs:alias_mob("animalworld:notoptera", "animalworld:notoptera") -- compatibility
 
 minetest.register_craftitem(":animalworld:bugice", {
 	description = S("Bug on Ice"),
@@ -88,13 +118,7 @@ minetest.register_craftitem(":animalworld:bugice", {
 	groups = {food_meat_raw = 1, flammable = 2},
 })
 
-
 minetest.register_craft({
 	output = "animalworld:bugice",
-	type = "shapeless",
-	recipe = 
-		{"animalworld:notoptera", "default:snow"}
+	recipe = {{"animalworld:notoptera", "default:snow"}}
 })
-
-
-
