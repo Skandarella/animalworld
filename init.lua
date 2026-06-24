@@ -2,8 +2,7 @@ local modname = minetest.get_current_modname()
 
 local path = minetest.get_modpath(modname) .. "/"
 
-local S = minetest.get_translator and minetest.get_translator(modname) or
-		dofile(path .. "intllib.lua")
+local S = minetest.get_translator(modname)
 
 animalworld = {}
 
