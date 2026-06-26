@@ -67,22 +67,7 @@ mobs:register_mob("animalworld:hippo", {
 		"default:river_water_flowing", "mcl_core:water_source", "mcl_core:water_flowing"
 	},
 	floats = 0,
-	follow = {
-		"ethereal:banana_single", "mcl_farming:beetroot_item", "mcl_farming:carrot_item",
-		"mcl_farming:melon_item", "mcl_farming:potato_item", "mcl_farming:pumpkin_item",
-		"mcl_farming:wheat_item", "mcl_farming:sweet_berry", "farming:corn_cob",
-		"farming:cabbage", "default:apple", "water_life:meat_raw", "xocean:fish_edible",
-		"ethereal:fish_raw", "ethereal:banana", "farming:cabbage", "farming:lettuce",
-		"farming:melon_slice", "group:grass", "group:normal_grass"
-	},
 	view_range = 6,
-
-	on_rightclick = function(self, clicker)
-
-		if mobs:feed_tame(self, clicker, 4, false, true) then return end
-		if mobs:protect(self, clicker) then return end
-		if mobs:capture_mob(self, clicker, 0, 0, 25, false, nil) then return end
-	end,
 })
 
 

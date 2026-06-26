@@ -53,23 +53,7 @@ mobs:register_mob("animalworld:bear", {
 		die_loop = false,
 		die_rotate = true,
 	},
-	follow = {
-		"ethereal:fish_raw", "animalworld:whalemeat_raw", "animalworld:rawfish",
-		"mobs_fish:tropical", "mobs:meat_raw", "animalworld:rabbit_raw",
-		"xocean:fish_edible", "farming:melon_slice", "farming:melon_slice",
-		"water_life:meat_raw", "water_life:meat_raw", "fishing:fish_raw",
-		"mcl_mobitems:chicken", "mcl_fishing:pufferfish_raw", "mcl_mobitems:rotten_flesh",
-		"mcl_mobitems:mutton", "mcl_mobitems:beef", "mcl_mobitems:porkchop",
-		"mcl_mobitems:rabbit", "animalworld:chicken_raw"
-	},
 	view_range = 8,
-
-	on_rightclick = function(self, clicker)
-
-		if mobs:feed_tame(self, clicker, 4, false, true) then return end
-		if mobs:protect(self, clicker) then return end
-		if mobs:capture_mob(self, clicker, 0, 0, 25, false, nil) then return end
-	end,
 })
 
 

@@ -7,7 +7,6 @@ mobs:register_mob("animalworld:owl", {
 	passive = false,
 	attack_type = "dogfight",
 	attack_animals = true,
-	owner_loyal = true,
 	reach = 2,
 	damage = 3,
 	hp_min = 5,
@@ -25,7 +24,6 @@ mobs:register_mob("animalworld:owl", {
 	walk_velocity = 5,
 	run_velocity = 5,
 	fall_speed = 0,
-	jump = true,
 	jump_height = 6,
 	stepheight = 3,
 	fly = true,
@@ -56,18 +54,7 @@ mobs:register_mob("animalworld:owl", {
 	},
 	fly_in = {"air"},
 	floats = 0,
-	follow = {
-		"animalworld:rabbit_raw", "mcl_mobitems:chicken", "mobs:meat_raw",
-		"animalworld:chicken_raw", "water_life:meat_raw"
-	},
 	view_range = 10,
-
-	on_rightclick = function(self, clicker)
-
-		if mobs:feed_tame(self, clicker, 4, false, true) then return end
-		if mobs:protect(self, clicker) then return end
-		if mobs:capture_mob(self, clicker, 0, 25, 0, false, nil) then return end
-	end,
 })
 
 

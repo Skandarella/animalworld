@@ -57,36 +57,7 @@ mobs:register_mob("animalworld:polarbear", {
 		die_loop = false,
 		die_rotate = true,
 	},
-	follow = {
-		"ethereal:fish_raw", "animalworld:rawfish", "mobs_fish:tropical",
-		"mobs:meat_raw", "animalworld:rabbit_raw", "xocean:fish_edible",
-		"farming:melon_slice", "farming:melon_slice", "water_life:meat_raw",
-		"water_life:meat_raw", "fishing:fish_raw", "animalworld:chicken_raw",
-		"nativevillages:catfish_raw", "nativevillages:chicken_raw",
-		"animalworld:whalemeat_raw", "mobs:meatblock_raw", "animalworld:chicken_raw",
-		"livingfloatlands:ornithischiaraw", "livingfloatlands:largemammalraw",
-		"livingfloatlands:theropodraw", "livingfloatlands:sauropodraw",
-		"animalworld:raw_athropod", "animalworld:whalemeat_raw", "animalworld:rabbit_raw",
-		"nativevillages:chicken_raw", "mobs:meat_raw", "animalworld:pork_raw",
-		"people:mutton:raw", "animalworld:rawmollusk", "marinaramobs:octopus_raw",
-		"marinara:raw_oisters", "marinara:raw_athropod", "animalworld:rawfish",
-		"fishing:fish_raw", "fishing:pike_raw", "marinaramobs:raw_exotic_fish",
-		"nativevillages:catfish_raw", "xocean:fish_edible", "ethereal:fish_raw",
-		"mobs:clownfish_raw", "fishing:bluewhite_raw", "fishing:exoticfish_raw",
-		"fishing:fish_raw", "fishing:carp_raw", "fishing:perch_raw",
-		"water_life:meat_raw", "fishing:shark_raw", "mcl_mobitems:chicken",
-		"mcl_fishing:pufferfish_raw", "mcl_mobitems:rotten_flesh", "mcl_mobitems:mutton",
-		"mcl_mobitems:beef", "mcl_mobitems:porkchop", "mcl_mobitems:rabbit",
-		"fishing:pike_raw"
-	},
 	view_range = 12,
-
-	on_rightclick = function(self, clicker)
-
-		if mobs:feed_tame(self, clicker, 4, false, true) then return end
-		if mobs:protect(self, clicker) then return end
-		if mobs:capture_mob(self, clicker, 0, 0, 25, false, nil) then return end
-	end,
 })
 
 

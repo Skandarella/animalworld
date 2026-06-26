@@ -60,18 +60,7 @@ mobs:register_mob("animalworld:panda", {
 		die_loop = false,
 		die_rotate = true,
 	},
-	follow = {
-		"naturalbiomes:bamboo_leaves", "naturalbiomes:bamboo_sapling",
-		"mcl_bamboo:bamboo", "mcl_trees:tree_cherry_blossom"
-	},
 	view_range = 4,
-
-	on_rightclick = function(self, clicker)
-
-		if mobs:feed_tame(self, clicker, 4, false, true) then return end
-		if mobs:protect(self, clicker) then return end
-		if mobs:capture_mob(self, clicker, 0, 0, 25, false, nil) then return end
-	end,
 })
 
 

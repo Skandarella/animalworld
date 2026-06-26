@@ -63,22 +63,7 @@ mobs:register_mob("animalworld:stingray", {
 		"mcl_core:water_source", "mcl_core:water_flowing"
 	},
 	floats = 0,
-	follow = {
-		"mobs:meat_raw", "animalworld:raw_athropod", "xocean:fish_edible",
-		"ethereal:fish_raw", "mobs:clownfish_raw", "mobs:bluefish_raw",
-		"fishing:bait_worm", "fishing:clownfish_raw", "fishing:bluewhite_raw",
-		"fishing:exoticfish_raw", "fishing:fish_raw", "fishing:carp_raw",
-		"fishing:perch_raw", "water_life:meat_raw", "fishing:shark_raw",
-		"fishing:pike_raw", "animalworld:rawfish"
-	},
 	view_range = 2,
-
-	on_rightclick = function(self, clicker)
-
-		if mobs:feed_tame(self, clicker, 4, false, true) then return end
-		if mobs:protect(self, clicker) then return end
-		if mobs:capture_mob(self, clicker, 0, 25, 0, false, nil) then return end
-	end,
 })
 
 

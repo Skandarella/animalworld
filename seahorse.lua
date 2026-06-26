@@ -2,7 +2,7 @@
 local S = minetest.get_translator("animalworld")
 
 mobs:register_mob("animalworld:seahorse", {
-	stepheight = 0.0,
+	stepheight = 0,
 	type = "animal",
 	passive = true,
 	attack_type = "dogfight",

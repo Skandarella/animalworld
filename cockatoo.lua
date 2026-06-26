@@ -8,7 +8,7 @@ mobs:register_mob("animalworld:cockatoo", {
 	attack_type = "dogfight",
 	attack_animals = false,
 	reach = 2,
-        damage = 2,
+	damage = 2,
 	hp_min = 10,
 	hp_max = 35,
 	armor = 100,

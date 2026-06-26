@@ -55,24 +55,7 @@ mobs:register_mob("animalworld:beaver", {
 		"default:river_water_flowing", "mcl_core:water_source", "mcl_core:water_flowing"
 	},
 	floats = 1,
-	follow = {
-		"naturalbiomes:alder_sapling", "naturalbiomes:alppine1_sapling",
-		"naturalbiomes:alppine2_sapling", "naturalbiomes:alpine_bush_sapling",
-		"default:sapling", "default:junglesapling", "default:pine_sapling",
-		"default:acacia_sapling", "default:aspen_sapling", "naturalbiomes:olive_sapling",
-		"naturalbiomes:pine_sapling", "naturalbiomes:acacia_sapling",
-		"naturalbiomes:bamboo_sapling", "ethereal:bamboo_sprout",
-		"ethereal:yellow_tree_sapling", "ethereal:willow_sapling",
-		"ethereal:birch_sapling", "ethereal:olive_tree_sapling"
-	},
 	view_range = 5,
-
-	on_rightclick = function(self, clicker)
-
-		if mobs:feed_tame(self, clicker, 4, false, true) then return end
-		if mobs:protect(self, clicker) then return end
-		if mobs:capture_mob(self, clicker, 15, 25, 0, false, nil) then return end
-	end,
 })
 
 

@@ -63,26 +63,7 @@ mobs:register_mob("animalworld:volverine", {
 		die_loop = false,
 		die_rotate = true,
 	},
-	follow = {
-		"animalworld:rawfish", "mcl_mobitems:chicken", "mcl_fishing:pufferfish_raw",
-		"mcl_mobitems:rotten_flesh", "mcl_mobitems:mutton", "mcl_mobitems:beef",
-		"mcl_mobitems:porkchop", "mcl_mobitems:rabbit", "mobs:meat_raw",
-		"animalworld:rabbit_raw", "animalworld:chicken_raw", "water_life:meat_raw",
-		"mobs:meatblock_raw", "animalworld:chicken_raw",
-		"livingfloatlands:ornithischiaraw", "livingfloatlands:largemammalraw",
-		"livingfloatlands:theropodraw", "livingfloatlands:sauropodraw",
-		"animalworld:raw_athropod", "animalworld:whalemeat_raw", "animalworld:rabbit_raw",
-		"nativevillages:chicken_raw", "mobs:meat_raw", "animalworld:pork_raw",
-		"people:mutton:raw"
-	},
 	view_range = 10,
-
-	on_rightclick = function(self, clicker)
-
-		if mobs:feed_tame(self, clicker, 4, false, true) then return end
-		if mobs:protect(self, clicker) then return end
-		if mobs:capture_mob(self, clicker, 0, 25, 0, false, nil) then return end
-	end,
 })
 
 

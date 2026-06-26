@@ -65,25 +65,7 @@ mobs:register_mob("animalworld:monitor", {
 		"default:river_water_flowing", "mcl_core:water_source", "mcl_core:water_flowing"
 	},
 	floats = 0,
-	follow = {
-		"ethereal:fish_raw", "animalworld:rawfish", "mobs_fish:tropical",
-		"mobs:meat_raw", "animalworld:rabbit_raw", "xocean:fish_edible",
-		"animalworld:chicken_raw", "water_life:meat_raw", "animalworld:cockroach",
-		"mobs:meatblock_raw", "animalworld:chicken_raw",
-		"livingfloatlands:ornithischiaraw", "livingfloatlands:largemammalraw",
-		"livingfloatlands:theropodraw", "livingfloatlands:sauropodraw",
-		"animalworld:raw_athropod", "animalworld:whalemeat_raw", "animalworld:rabbit_raw",
-		"nativevillages:chicken_raw", "mobs:meat_raw", "animalworld:pork_raw",
-		"people:mutton:raw"
-	},
 	view_range = 8,
-
-	on_rightclick = function(self, clicker)
-
-		if mobs:feed_tame(self, clicker, 4, false, true) then return end
-		if mobs:protect(self, clicker) then return end
-		if mobs:capture_mob(self, clicker, 0, 15, 25, false, nil) then return end
-	end,
 })
 
 
