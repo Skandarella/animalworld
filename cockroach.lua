@@ -136,9 +136,7 @@ minetest.register_craftitem(":animalworld:roastroach", {
 
 minetest.register_craft({
 	output = "animalworld:roastroach",
-	type = "shapeless",
-	recipe = 
-		{"animalworld:cockroach", "default:torch"}
+	recipe = {{"animalworld:cockroach", "default:torch"}}
 })
 
 

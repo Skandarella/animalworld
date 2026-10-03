@@ -154,11 +154,12 @@ minetest.register_node("animalworld:termiteconcreteblue", {
 
 minetest.register_craft({
 	output = "animalworld:termiteconcreteblue 16",
-	type = "shapeless",
-	recipe = 
-		{"animalworld:termiteconcrete", "dye:blue", "default:sand", "bucket:bucket_water"}
+	recipe = {
+		{"animalworld:termiteconcrete", "dye:blue", "default:sand"},
+		{"", "bucket:bucket_water", ""}
+	},
+	replacements = { {"bucket:bucket_water", "bucket:bucket_empty"} }
 
-	
 })
 
 minetest.register_node("animalworld:termiteconcretegreen", {
@@ -173,9 +174,11 @@ minetest.register_node("animalworld:termiteconcretegreen", {
 
 minetest.register_craft({
 	output = "animalworld:termiteconcretegreen 16",
-	type = "shapeless",
-	recipe = 
-		{"animalworld:termiteconcrete", "dye:green", "default:sand", "bucket:bucket_water"}
+	recipe = {
+		{"animalworld:termiteconcrete", "dye:green", "default:sand"},
+		{"", "bucket:bucket_water", ""}
+	},
+	replacements = { {"bucket:bucket_water", "bucket:bucket_empty"} }
 })
 
 
@@ -191,9 +194,11 @@ minetest.register_node("animalworld:termiteconcreteyellow", {
 
 minetest.register_craft({
 	output = "animalworld:termiteconcreteyellow 16",
-	type = "shapeless",
-	recipe = 
-		{"animalworld:termiteconcrete", "dye:yellow", "default:sand", "bucket:bucket_water"}
+	recipe = {
+		{"animalworld:termiteconcrete", "dye:yellow", "default:sand"},
+		{"", "bucket:bucket_water", ""}
+	},
+	replacements = { {"bucket:bucket_water", "bucket:bucket_empty"} }
 })
 
 
@@ -209,9 +214,11 @@ minetest.register_node("animalworld:termiteconcretered", {
 
 minetest.register_craft({
 	output = "animalworld:termiteconcretered 16",
-	type = "shapeless",
-	recipe = 
-		{"animalworld:termiteconcrete", "dye:red", "default:sand", "bucket:bucket_water"}
+	recipe = {
+		{"animalworld:termiteconcrete", "dye:red", "default:sand"},
+		{"", "bucket:bucket_water", ""}
+	},
+	replacements = { {"bucket:bucket_water", "bucket:bucket_empty"} }
 })
 
 
@@ -227,9 +234,11 @@ minetest.register_node("animalworld:termiteconcreteorange", {
 
 minetest.register_craft({
 	output = "animalworld:termiteconcreteorange 16",
-	type = "shapeless",
-	recipe = 
-		{"animalworld:termiteconcrete", "dye:orange", "default:sand", "bucket:bucket_water"}
+	recipe = {
+		{"animalworld:termiteconcrete", "dye:orange", "default:sand"},
+		{"", "bucket:bucket_water", ""}
+	},
+	replacements = { {"bucket:bucket_water", "bucket:bucket_empty"} }
 })
 
 
@@ -245,9 +254,11 @@ minetest.register_node("animalworld:termiteconcreteviolet", {
 
 minetest.register_craft({
 	output = "animalworld:termiteconcreteviolet 16",
-	type = "shapeless",
-	recipe = 
-		{"animalworld:termiteconcrete", "dye:violet", "default:sand", "bucket:bucket_water"}
+	recipe = {
+		{"animalworld:termiteconcrete", "dye:violet", "default:sand"},
+		{"", "bucket:bucket_water", ""}
+	},
+	replacements = { {"bucket:bucket_water", "bucket:bucket_empty"} }
 })
 
 
@@ -263,9 +274,11 @@ minetest.register_node("animalworld:termiteconcretewhite", {
 
 minetest.register_craft({
 	output = "animalworld:termiteconcretewhite 16",
-	type = "shapeless",
-	recipe = 
-		{"animalworld:termiteconcrete", "dye:white", "default:sand", "bucket:bucket_water"}
+	recipe = {
+		{"animalworld:termiteconcrete", "dye:white", "default:sand"},
+		{"", "bucket:bucket_water", ""}
+	},
+	replacements = { {"bucket:bucket_water", "bucket:bucket_empty"} }
 })
 
 
@@ -281,9 +294,11 @@ minetest.register_node("animalworld:termiteconcreteblack", {
 
 minetest.register_craft({
 	output = "animalworld:termiteconcreteblack 16",
-	type = "shapeless",
-	recipe = 
-		{"animalworld:termiteconcrete", "dye:black", "default:sand", "bucket:bucket_water"}
+	recipe = {
+		{"animalworld:termiteconcrete", "dye:black", "default:sand"},
+		{"", "bucket:bucket_water", ""}
+	},
+	replacements = { {"bucket:bucket_water", "bucket:bucket_empty"} }
 })
 
 
@@ -299,9 +314,11 @@ minetest.register_node("animalworld:termiteconcretegrey", {
 
 minetest.register_craft({
 	output = "animalworld:termiteconcretegrey 16",
-	type = "shapeless",
-	recipe = 
-		{"animalworld:termiteconcrete", "dye:grey", "default:sand", "bucket:bucket_water"}
+	recipe = {
+		{"animalworld:termiteconcrete", "dye:grey", "default:sand"},
+		{"", "bucket:bucket_water", ""}
+	},
+	replacements = { {"bucket:bucket_water", "bucket:bucket_empty"} }
 })
 
 
@@ -317,9 +334,11 @@ minetest.register_node("animalworld:termiteconcretedarkgreen", {
 
 minetest.register_craft({
 	output = "animalworld:termiteconcretedarkgreen 16",
-	type = "shapeless",
-	recipe = 
-		{"animalworld:termiteconcrete", "dye:darkgreen", "default:sand", "bucket:bucket_water"}
+	recipe = {
+		{"animalworld:termiteconcrete", "dye:darkgreen", "default:sand"},
+		{"", "bucket:bucket_water", ""}
+	},
+	replacements = { {"bucket:bucket_water", "bucket:bucket_empty"} }
 })
 
 
@@ -335,9 +354,11 @@ minetest.register_node("animalworld:termiteconcretebrown", {
 
 minetest.register_craft({
 	output = "animalworld:termiteconcretebrown 16",
-	type = "shapeless",
-	recipe = 
-		{"animalworld:termiteconcrete", "dye:brown", "default:sand", "bucket:bucket_water"}
+	recipe = {
+		{"animalworld:termiteconcrete", "dye:brown", "default:sand"},
+		{"", "bucket:bucket_water", ""}
+	},
+	replacements = { {"bucket:bucket_water", "bucket:bucket_empty"} }
 })
 
 
@@ -353,9 +374,11 @@ minetest.register_node("animalworld:termiteconcretepink", {
 
 minetest.register_craft({
 	output = "animalworld:termiteconcretepink 16",
-	type = "shapeless",
-	recipe = 
-		{"animalworld:termiteconcrete", "dye:pink", "default:sand", "bucket:bucket_water"}
+	recipe = {
+		{"animalworld:termiteconcrete", "dye:pink", "default:sand"},
+		{"", "bucket:bucket_water", ""}
+	},
+	replacements = { {"bucket:bucket_water", "bucket:bucket_empty"} }
 })
 
 
@@ -371,9 +394,11 @@ minetest.register_node("animalworld:termiteconcretemagenta", {
 
 minetest.register_craft({
 	output = "animalworld:termiteconcretemagenta 16",
-	type = "shapeless",
-	recipe = 
-		{"animalworld:termiteconcrete", "dye:magenta", "default:sand", "bucket:bucket_water"}
+	recipe = {
+		{"animalworld:termiteconcrete", "dye:magenta", "default:sand"},
+		{"", "bucket:bucket_water", ""}
+	},
+	replacements = { {"bucket:bucket_water", "bucket:bucket_empty"} }
 })
 
 
@@ -389,7 +414,9 @@ minetest.register_node("animalworld:termiteconcretecyan", {
 
 minetest.register_craft({
 	output = "animalworld:termiteconcretecyan 16",
-	type = "shapeless",
-	recipe = 
-		{"animalworld:termiteconcrete", "dye:cyan", "default:sand", "bucket:bucket_water"}
+	recipe = {
+		{"animalworld:termiteconcrete", "dye:cyan", "default:sand"},
+		{"", "bucket:bucket_water", ""}
+	},
+	replacements = { {"bucket:bucket_water", "bucket:bucket_empty"} }
 })

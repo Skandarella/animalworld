@@ -242,23 +242,21 @@ minetest.register_craftitem(":mobs:glass_milk", {
 })
 
 minetest.register_craft({
-	type = "shapeless",
 	output = "mobs:glass_milk 4",
 	recipe = {
-		"vessels:drinking_glass", "vessels:drinking_glass",
-		"vessels:drinking_glass", "vessels:drinking_glass",
-		"group:food_milk"
+		{"vessels:drinking_glass", "vessels:drinking_glass"},
+		{"vessels:drinking_glass", "vessels:drinking_glass"},
+		{"group:food_milk", ""}
 	},
 	replacements = { {"animalworld:bucket_milk", "bucket:bucket_empty"} }
 })
 
 minetest.register_craft({
-	type = "shapeless",
 	output = "animalworld:bucket_milk",
 	recipe = {
-		"group:food_milk_glass", "group:food_milk_glass",
-		"group:food_milk_glass", "group:food_milk_glass",
-		"bucket:bucket_empty"
+		{"group:food_milk_glass", "group:food_milk_glass"},
+		{"group:food_milk_glass", "group:food_milk_glass"},
+		{"", "bucket:bucket_empty"}
 	},
 	replacements = {
 		{"group:food_milk_glass", "vessels:drinking_glass 4"},
@@ -275,16 +273,14 @@ minetest.register_craftitem(":animalworld:butter", {
 
 if minetest.get_modpath("farming") and farming and farming.mod then
 	minetest.register_craft({
-		type = "shapeless",
 		output = "animalworld:butter",
-		recipe = {"group:food_milk", "farming:salt"},
+		recipe = {{"farming:salt", "group:food_milk"}},
 		replacements = {{ "group:food_milk", "bucket:bucket_empty"}}
 	})
 else -- some saplings are high in sodium so makes a good replacement item
 	minetest.register_craft({
-		type = "shapeless",
 		output = "animalworld:butter",
-		recipe = {"group:food_milk", "default:sapling"},
+		recipe = {{"default:sapling", "group:food_milk"}},
 		replacements = {{ "group:food_milk", "bucket:bucket_empty"}}
 	})
 end

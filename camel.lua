@@ -124,7 +124,7 @@ if core.get_modpath("mcl_core") then
 end
 
 if minetest.get_modpath("ethereal") then
-	table_insert(spawn_on, "ethereal:dry_dirt")
+	table.insert(spawn_on, "ethereal:dry_dirt")
 end
 
 if not mobs.custom_spawn_animalworld then
