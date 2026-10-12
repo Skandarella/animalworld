@@ -8,7 +8,7 @@ mobs:register_mob("animalworld:spider", {
 	attack_type = "shoot",
 	shoot_interval = 0.5,
 	arrow = "animalworld:silk_arrow",
-	shoot_offset = 1,
+	shoot_offset = 0.15,
 	attack_animals = true,
 	reach = 6,
 	damage = 6,

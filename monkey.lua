@@ -12,7 +12,7 @@ mobs:register_mob("animalworld:monkey", {
 	dogshoot_count2_max = 3, -- dogfight for 3 seconds
 	shoot_interval = 1,
 	arrow = "animalworld:pooball",
-	shoot_offset = 0.8,
+	shoot_offset = 0.25,
 	group_attack = true,
 	owner_loyal = true,
 	attack_npcs = true,

@@ -12,7 +12,7 @@ mobs:register_mob("animalworld:kobra", {
 	reach = 3,
 	shoot_interval = 2.2,
 	arrow = "animalworld:snakepoison",
-	shoot_offset = 1,
+	shoot_offset = 0.8,
 	attack_animals = true,
 	reach = 2,
 	damage = 8,
