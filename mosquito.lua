@@ -65,7 +65,8 @@ if not mobs.custom_spawn_animalworld then
 			"naturalbiomes:alderswamp_reed", "mcl_core:dirt_with_grass",
 			"naturalbiomes:alderswamp_reed2", "naturalbiomes:alderswamp_reed3",
 			"naturalbiomes:swampgrass", "livingjungle:jungleground",
-			"livingjungle:leafyjungleground"
+			"livingjungle:leafyjungleground",
+			"default:dirt_with_rainforest_litter", "ethereal:mud", "default:papyrus"
 		},
 		neighbors = {"air"},
 		min_light = 0,

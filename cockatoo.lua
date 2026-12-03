@@ -106,12 +106,14 @@ if not mobs.custom_spawn_animalworld then
 		name = "animalworld:cockatoo",
 		nodes = {
 			"naturalbiomes:outback_litter", "mcl_core:dirt_with_grass",
-			"mcl_core:acaciatree", "mcl_trees:tree_acacia"
+			"mcl_core:acaciatree", "mcl_trees:tree_acacia",
+			"default:dry_dirt_with_dry_grass", "default:acacia_leaves"
 		},
 		neighbors = {
 			"naturalbiomes:outback_trunk", "naturalbiomes:outback_bush_leaves",
 			"naturalbiomes:outback_leaves", "mcl_trees:leaves_acacia",
-			"mcl_core:acacialeaves"
+			"mcl_core:acacialeaves",
+			"default:acacia_tree", "default:acacia_leaves", "default:acacia_bush_leaves"
 		},
 		min_light = 0,
 		interval = 60,

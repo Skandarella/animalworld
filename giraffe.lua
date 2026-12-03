@@ -97,10 +97,12 @@ if not mobs.custom_spawn_animalworld then
 		nodes = {
 			"naturalbiomes:savannalitter", "mcl_core:dirt_with_grass",
 			"default:dirt_with_rainforest_litter", "ethereal:grove_dirt",
-			"mcl_core:podzol"
+			"mcl_core:podzol",
+			"default:dry_dirt_with_dry_grass"
 		},
 		neighbors = {
 			"naturalbiomes:acacia_trunk", "mcl_core:acaciatree", "mcl_trees:tree_acacia",
+			"default:acacia_tree", "default:acacia_bush_stem"
 		},
 		min_light = 0,
 		interval = 60,
@@ -115,7 +117,7 @@ if not mobs.custom_spawn_animalworld then
 			local nods = minetest.find_nodes_in_area_under_air(
 				{x = pos.x - 4, y = pos.y - 3, z = pos.z - 4},
 				{x = pos.x + 4, y = pos.y + 3, z = pos.z + 4},
-				{"naturalbiomes:savannalitter"})
+				{"naturalbiomes:savannalitter", "default:dry_dirt_with_dry_grass"})
 
 			if nods and #nods > 0 then
 

@@ -62,7 +62,7 @@ mobs:register_mob("animalworld:bear", {
 
 local spawn_on = {
 	"mcl_core:podzol", "mcl_core:dirt_with_grass",
-	"default:dirt_with_conifrous_litter", "default:permafrost_with_moss"
+	"default:dirt_with_coniferous_litter", "default:permafrost_with_moss"
 }
 
 if minetest.get_modpath("ethereal") then

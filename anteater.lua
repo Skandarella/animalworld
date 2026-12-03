@@ -85,7 +85,7 @@ mobs:register_mob("animalworld:anteater", {
 })
 
 
-local spawn_on = {"mcl_core:podzol", "default:dirt_withforest_litter"}
+local spawn_on = {"mcl_core:podzol", "default:dirt_with_rainforest_litter"}
 
 if minetest.get_mapgen_setting("mg_name") ~= "v6" then
 	table.insert(spawn_on, "default:dry_dirt_with_dry_grass")
@@ -93,7 +93,7 @@ end
 
 if minetest.get_modpath("ethereal") then
 	spawn_on = {
-		"ethereal:grass_grove", "ethereal:green_dirt",
+		"ethereal:grove_dirt", "ethereal:green_dirt",
 		"default:dirt_with_rainforest_litter"
 	}
 end

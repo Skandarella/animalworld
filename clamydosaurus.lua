@@ -98,11 +98,14 @@ if not mobs.custom_spawn_animalworld then
 		name = "animalworld:clamydosaurus",
 		nodes = {
 			"default:sand", "default:desert_sand", "naturalbiomes:outback_litter",
-			"mcl_core:sand", "mcl_core:redsand"
+			"mcl_core:sand", "mcl_core:redsand",
+			"default:dry_dirt_with_dry_grass"
 		}, 
 		neighbors = {
 			"naturalbiomes:outback_rock", "naturalbiomes:outback_trunk",
-			"naturalbiomes:outback_bush_leaves", "mcl_core:deadbush", "mcl_core:cactus"
+			"naturalbiomes:outback_bush_leaves", "mcl_core:deadbush", "mcl_core:cactus",
+			"default:acacia_tree", "default:acacia_bush_stem", "default:dry_shrub",
+			"default:cactus", "ethereal:barrel_cactus"
 		},
 		min_light = 0,
 		interval = 60,

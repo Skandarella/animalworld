@@ -82,7 +82,7 @@ if not mobs.custom_spawn_animalworld then
 	mobs:spawn({
 		name = "animalworld:wolf",
 		nodes = {
-			"mcl_core:podzol", "default:dirt_with_conifrous_litter",
+			"mcl_core:podzol", "default:dirt_with_coniferous_litter",
 			"naturalbiomes:alpine_litter", "naturalbiomes:heath_litter",
 			"ethereal:dry_dirt"
 		},

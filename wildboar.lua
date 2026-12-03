@@ -99,7 +99,7 @@ if not mobs.custom_spawn_animalworld then
 	mobs:spawn({
 		name = "animalworld:wildboar",
 		nodes = {
-			"mcl_core:podzol", "default:dirt_with_conifrous_litter", "default:dirt_gray",
+			"mcl_core:podzol", "default:dirt_with_coniferous_litter", "default:dirt_gray",
 			"naturalbiomes:mediterran_litter", "mcl_core:dirt_with_grass",
 			"mcl_core:podzol", "ethereal:mushroom_dirt", "ethereal:bamboo_dirt"
 		},

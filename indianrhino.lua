@@ -109,12 +109,15 @@ if not mobs.custom_spawn_animalworld then
 		name = "animalworld:indianrhino",
 		nodes = {
 			"naturalbiomes:savannalitter", "mcl_core:dirt_with_grass",
-			"default:dirt_withforest_litter", "ethereal:grove_dirt"
+			"default:dirt_with_rainforest_litter", "ethereal:grove_dirt",
+			"default:dry_dirt_with_dry_grass"
 		},
 		neighbors = {
 			"naturalbiomes:savanna_grass1", "naturalbiomes:savanna_grass2",
 			"naturalbiomes:savanna_grass3", "mcl_core:acaciatree",
-			"mcl_trees:tree_acacia", "mcl_trees:leaves_acacia", "mcl_core:acacialeaves"
+			"mcl_trees:tree_acacia", "mcl_trees:leaves_acacia", "mcl_core:acacialeaves",
+			"default:junglegrass", "default:acacia_tree", "default:acacia_bush_stem",
+			"default:dry_grass_4", "default:dry_grass_5"
 		},
 		min_light = 0,
 		interval = 60,

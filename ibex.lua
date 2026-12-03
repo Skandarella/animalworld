@@ -96,7 +96,8 @@ if not mobs.custom_spawn_animalworld then
 		nodes = {
 			"naturalbiomes:alpine_litter", "naturalbiomes:mediterran_litter",
 			"mcl_core:stone", "mcl_core:granite", "mcl_core:dirt_with_grass",
-			"default:stone"
+			"default:stone",
+			"default:snow", "default:permafrost_with_stones"
 		},
 		neighbors = {
 			"naturalbiomes:med_grass1", "mcl_farming:sweet_berry_bush_3",
@@ -107,7 +108,8 @@ if not mobs.custom_spawn_animalworld then
 			"naturalbiomes:med_grass3", "naturalbiomes:med_grass4",
 			"naturalbiomes:med_flower1", "naturalbiomes:med_flower3",
 			"naturalbiomes:alpine_grass1", "naturalbiomes:alpine_grass2",
-			"naturalbiomes:alpine_grass3"
+			"naturalbiomes:alpine_grass3",
+			"default:snow"
 		},
 		min_light = 0,
 		interval = 60,
@@ -121,8 +123,9 @@ if not mobs.custom_spawn_animalworld then
 
 			local nods = minetest.find_nodes_in_area_under_air(
 				{x = pos.x - 4, y = pos.y - 3, z = pos.z - 4},
-				{x = pos.x + 4, y = pos.y + 3, z = pos.z + 4},
-				{"naturalbiomes:alpine_litter", "naturalbiomes:mediterran_litter"})
+				{x = pos.x + 4, y = pos.y + 3, z = pos.z + 4}, {
+					"naturalbiomes:alpine_litter", "naturalbiomes:mediterran_litter",
+					"default:snow", "default:permafrost_with_stones"})
 
 			if nods and #nods > 0 then
 

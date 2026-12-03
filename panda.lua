@@ -77,7 +77,9 @@ if not mobs.custom_spawn_animalworld then
 		neighbors = {
 			"naturalbiomes:bambooforest_groundgrass", "mcl_bamboo:bamboo",
 			"mcl_trees:tree_jungle", "mcl_trees:tree_cherry_blossom",
-			"naturalbiomes:bambooforest_groundgrass2", "naturalbiomes:bamboo_leaves"
+			"naturalbiomes:bambooforest_groundgrass2", "naturalbiomes:bamboo_leaves",
+			"ethereal:bamboo", "ethereal:bamboo_leaves", "default:grass_2",
+			"default:grass_3", "default:grass_4", "default:grass_5"
 		},
 		min_light = 0,
 		interval = 60,

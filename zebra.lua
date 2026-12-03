@@ -126,7 +126,10 @@ if not mobs.custom_spawn_animalworld then
 		neighbors = {
 			"naturalbiomes:savanna_grass1", "naturalbiomes:savanna_grass2",
 			"naturalbiomes:savanna_grass3", "mcl_core:acaciatree",
-			"mcl_trees:tree_acacia", "mcl_trees:leaves_acacia", "mcl_core:acacialeaves"
+			"mcl_trees:tree_acacia", "mcl_trees:leaves_acacia", "mcl_core:acacialeaves",
+			"default:dry_grass_1", "default:dry_grass_2", "default:dry_grass_3",
+			"default:dry_grass_4", "default:dry_grass_5", "default:acacia_tree",
+			"default:grass_2", "default:grass_3", "default:grass_4", "default:grass_5"
 		},
 		min_light = 0,
 		interval = 60,
@@ -140,8 +143,9 @@ if not mobs.custom_spawn_animalworld then
 
 			local nods = minetest.find_nodes_in_area_under_air(
 				{x = pos.x - 4, y = pos.y - 3, z = pos.z - 4},
-				{x = pos.x + 4, y = pos.y + 3, z = pos.z + 4},
-				{"naturalbiomes:savannalitter"})
+				{x = pos.x + 4, y = pos.y + 3, z = pos.z + 4}, {
+					"naturalbiomes:savannalitter", "default:dry_dirt_with_dry_grass",
+					"ethereal:prairie_dirt"})
 
 			if nods and #nods > 0 then
 

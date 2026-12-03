@@ -61,17 +61,14 @@ if not mobs.custom_spawn_animalworld then
 
 	mobs:spawn({
 		name = "animalworld:ant",
-		nodes = {
-			"mcl_core:podzol", "mcl_core:dirt_with_grass",
-			"default:dirt_with_conifrous_litter"
-		},
-		neighbors = {"animalworld:anthill"},
+		-- ants come out of anthills: the ones generated in coniferous forests and the ones
+		-- players place, on any ground and at any height
+		nodes = {"animalworld:anthill"},
+		neighbors = {"air"},
 		min_light = 0,
 		interval = 30,
 		chance = 1,
 		active_object_count = 7,
-		min_height = 0,
-		max_height = 50,
 		day_toggle = true
 	})
 end

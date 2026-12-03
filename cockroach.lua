@@ -105,14 +105,16 @@ if not mobs.custom_spawn_animalworld then
 		name = "animalworld:cockroach",
 		nodes = {
 			"livingjungle:jungleground", "livingjungle:leafyjungleground",
-			"mcl_core:dirt_with_grass"
+			"mcl_core:dirt_with_grass",
+			"default:dirt_with_rainforest_litter"
 		},
 		neighbors = {
 			"livingjungle:samauma_trunk", "mcl_trees:tree_jungle",
 			"livingjungle:liana_stem", "livingjungle:alocasia",
 			"livingjungle:flamingoflower", "mcl_core:jungletree",
 			"mcl_core:jungleleaves", "mcl_trees:leaves_jungle",
-			"mcl_trees:leaves_mangrove"
+			"mcl_trees:leaves_mangrove",
+			"default:jungletree", "default:jungleleaves", "default:junglegrass"
 		},
 		min_light = 0,
 		interval = 30,

@@ -36,7 +36,7 @@ mobs:register_mob("animalworld:polarbear", {
 	},
 	fly_in = {
 		"default:water_source", "default:water_flowing", "default:river_water_flowing",
-		"default:river_water",  "mcl_core:water_source", "mcl_core:water_flowing"
+		"default:river_water_source",  "mcl_core:water_source", "mcl_core:water_flowing"
 	},
 	water_damage = 0,
 	lava_damage = 4,

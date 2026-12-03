@@ -43,7 +43,7 @@ mobs:register_mob("animalworld:blackbird", {
 	jump_height = 4,
 	stay_near = {
 		{
-			"default:tree", "default:leaves", "flowers_dandelion_yellow",
+			"default:tree", "default:leaves", "flowers:dandelion_yellow",
 			"default:bush_leaves", "default:grass_1", "naturalbiomes:heath_grass",
 			"naturalbiomes:heath_grass2", "naturalbiomes:heath_grass3",
 			"naturalbiomes:heatherflower", "naturalbiomes:heatherflower2",

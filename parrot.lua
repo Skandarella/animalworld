@@ -105,10 +105,14 @@ mobs:register_mob("animalworld:parrot", {
 if not mobs.custom_spawn_animalworld then
 	mobs:spawn({
 		name = "animalworld:parrot",
-		nodes = {"naturalbiomes:bambooforest_litter", "mcl_core:dirt_with_grass"}, 
+		nodes = {
+			"naturalbiomes:bambooforest_litter", "mcl_core:dirt_with_grass",
+			"default:dirt_with_rainforest_litter"
+		}, 
 		neighbors = {
 			"naturalbiomes:bamboo_trunk", "mcl_trees:tree_jungle", "mcl_core:jungletree",
-			"mcl_core:jungleleaves", "mcl_trees:leaves_jungle", "mcl_trees:leaves_mangrove"
+			"mcl_core:jungleleaves", "mcl_trees:leaves_jungle", "mcl_trees:leaves_mangrove",
+			"default:jungletree", "default:jungleleaves", "default:junglegrass"
 		},
 		min_light = 0,
 		interval = 60,

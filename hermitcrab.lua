@@ -99,7 +99,9 @@ if not mobs.custom_spawn_animalworld then
 			"naturalbiomes:palmbeach_grass1", "naturalbiomes:palmbeach_grass2",
 			"naturalbiomes:palmbeach_grass3", "mcl_core:deadbush", "mcl_core:cactus",
 			"mcl_core:jungletree", "mcl_core:jungleleaves", "mcl_trees:leaves_jungle",
-			"mcl_trees:leaves_mangrove"
+			"mcl_trees:leaves_mangrove",
+			"default:marram_grass_1", "default:marram_grass_2", "default:marram_grass_3",
+			"ethereal:palm_trunk", "ethereal:palmleaves"
 		},
 		min_light = 0,
 		interval = 30,

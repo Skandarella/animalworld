@@ -77,7 +77,10 @@ if not mobs.custom_spawn_animalworld then
 			"mcl_core:water_source", "default:water_source", "default:river_water_source",
 			"mcl_core:water_source", "mcl_core:water_flowing"
 		},
-		neighbors = {"naturalbiomes:palmbeach_sand", "mcl_core:sand", "mcl_core:gravel"},
+		neighbors = {
+			"naturalbiomes:palmbeach_sand", "mcl_core:sand", "mcl_core:gravel",
+			"default:sand"
+		},
 		min_light = 0,
 		interval = 60,
 		active_object_count = 2,

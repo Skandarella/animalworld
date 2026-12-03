@@ -109,7 +109,7 @@ mobs:register_mob("animalworld:nandu", {
 
 		local pos = self.object:get_pos()
 
-		minetest.add_item(pos, "mobs:egg")
+		minetest.add_item(pos, "animalworld:egg")
 
 		minetest.sound_play("default_place_node_hard",
 				{pos = pos, max_hear_distance = 5}, true)
@@ -206,8 +206,16 @@ mobs:register_arrow("animalworld:egg_entity", {
 			return
 		end
 
+		-- eggs laid by another bird carry its name (item meta "hatch")
+		local hatch = self.hatch
+
+		if not hatch or not hatch:find("^animalworld:")
+		or not minetest.registered_entities[hatch] then
+			hatch = "animalworld:nandu"
+		end
+
 		mobs:add_mob(pos, {
-			name = "animalworld:nandu",
+			name = hatch,
 			child = true,
 			owner = self.playername,
 			ignore_count = true -- ignores mob count per map area
@@ -256,6 +264,9 @@ local mobs_shoot_egg = function (item, player, pointed_thing)
 	local ent2 = obj:get_luaentity()
 	ent2.playername = player:get_player_name()
 
+	-- and the bird that hatches from it
+	ent2.hatch = item:get_meta():get_string("hatch")
+
 	item:take_item()
 
 	return item
@@ -283,6 +294,25 @@ minetest.register_node(":animalworld:egg", {
 	after_place_node = function(pos, placer, itemstack)
 		if placer:is_player() then
 			minetest.set_node(pos, {name = "animalworld:egg", param2 = 1})
+		end
+
+		-- keep the bird that hatches from it (set_node clears the node meta)
+		local imeta = itemstack:get_meta()
+
+		if imeta:get_string("hatch") ~= "" then
+			local meta = minetest.get_meta(pos)
+			meta:set_string("hatch", imeta:get_string("hatch"))
+			meta:set_string("description", imeta:get_string("description"))
+		end
+	end,
+	preserve_metadata = function(pos, oldnode, oldmeta, drops)
+		if not oldmeta.hatch or oldmeta.hatch == "" then return end
+
+		for _, stack in ipairs(drops) do
+			if stack:get_name() == "animalworld:egg" then
+				stack:get_meta():set_string("hatch", oldmeta.hatch)
+				stack:get_meta():set_string("description", oldmeta.description or "")
+			end
 		end
 	end,
 	on_use = mobs_shoot_egg

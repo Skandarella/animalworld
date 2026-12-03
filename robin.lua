@@ -103,7 +103,10 @@ mobs:register_mob("animalworld:robin", {
 if not mobs.custom_spawn_animalworld then
 	mobs:spawn({
 		name = "animalworld:robin",
-		nodes = {"naturalbiomes:bushland_bushlandlitter", "mcl_core:dirt_with_grass"}, 
+		nodes = {
+			"naturalbiomes:bushland_bushlandlitter", "mcl_core:dirt_with_grass",
+			"default:dirt_with_grass"
+		}, 
 		neighbors = {
 			"naturalbiomes:bushland_grass", "naturalbiomes:bushland_grass2",
 			"naturalbiomes:bushland_grass3", "naturalbiomes:bushland_grass4",
@@ -115,7 +118,10 @@ if not mobs.custom_spawn_animalworld then
 			"mcl_core:birchtree", "mcl_trees:tree_birch", "mcl_trees:tree_oak",
 			"mcl_trees:tree_dark_oak", "mcl_core:tree", "mcl_trees:leaves_oak",
 			"mcl_trees:leaves_dark_oak", "mcl_core:leaves", "mcl_core:birchleaves",
-			"mcl_core:darkleaves", "mcl_core:spruceleaves"
+			"mcl_core:darkleaves", "mcl_core:spruceleaves",
+			"default:tree", "default:leaves", "default:bush_stem", "default:bush_leaves",
+			"default:aspen_tree", "default:aspen_leaves", "ethereal:birch_trunk",
+			"ethereal:birch_leaves"
 		},
 		min_light = 0,
 		interval = 60,

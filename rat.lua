@@ -60,7 +60,7 @@ mobs:register_mob("animalworld:rat", {
 		"farming:blueberry_pie", "farming:porridge", "farming:bibimbap", "farming:burger",
 		"farming:paella", "farming:mac_and_cheese", "livingcaves:healingsoup",
 		"farming:spaghetti", "animalworld:escargots", "farming:rhubarb_pie",
-		"farming:potato_omlet", "farming:potato_salad", "farming:corn_cob",
+		"farming:potato_omelet", "farming:potato_salad", "farming:corn_cob",
 		"farming:seed_hemp", "farming:seed_barley", "farming:seed_oat",
 		"farming:seed_cotton", "farming:seed_sunflower", "farming:seed_wheat",
 		"farming:seed_rye", "naturalbiomes:coconut", "naturalbiomes:coconut_slice",

@@ -97,9 +97,9 @@ mobs:register_mob("animalworld:yak", {
 		{
 			"default:tree", "mcl_flowers:tallgrass", "mcl_flowers:tulip_red",
 			"mcl_flowers:sunflower", "mcl_flowers:poppy", "default:leaves",
-			"flowers_dandelion_yellow", "default:bush_leaves", "default:grass_1",
-			"default:grass_2", "default:grass_3", "livingdesert_pine_leaves",
-			"livingdesert_pine_leaves2", "livingdesert_pine_leaves3"
+			"flowers:dandelion_yellow", "default:bush_leaves", "default:grass_1",
+			"default:grass_2", "default:grass_3", "livingdesert:pine_leaves",
+			"livingdesert:pine_leaves2", "livingdesert:pine_leaves3"
 		}, 5
 	},
 

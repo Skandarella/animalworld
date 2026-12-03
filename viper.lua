@@ -85,7 +85,8 @@ if not mobs.custom_spawn_animalworld then
 		nodes = {
 			"naturalbiomes:heath_litter", "naturalbiomes:bushland_bushlandlitter",
 			"mcl_core:dirt_with_grass", "default:dirt_with_rainforest_litter",
-			"default:sandstone", "ethereal:grove_dirt"
+			"default:sandstone", "ethereal:grove_dirt",
+			"default:dirt_with_grass", "default:dirt_with_coniferous_litter"
 		}, 
 		neighbors = {
 			"mcl_flowers:tulip_red", "mcl_flowers:sunflower", "mcl_flowers:poppy",
@@ -93,7 +94,9 @@ if not mobs.custom_spawn_animalworld then
 			"naturalbiomes:bushland_grass3", "naturalbiomes:bushland_grass4",
 			"naturalbiomes:heath_grass", "naturalbiomes:heath_grass2",
 			"naturalbiomes:heath_grass3", "naturalbiomes:heatherflower",
-			"naturalbiomes:heatherflower2", "naturalbiomes:heatherflower3"
+			"naturalbiomes:heatherflower2", "naturalbiomes:heatherflower3",
+			"flowers:rose", "flowers:tulip", "flowers:dandelion_yellow", "flowers:viola",
+			"default:fern_1", "default:fern_2", "default:fern_3"
 		},
 		min_light = 0,
 		interval = 60,

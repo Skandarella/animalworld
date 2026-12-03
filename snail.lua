@@ -25,7 +25,7 @@ mobs:register_mob("animalworld:snail", {
 	runaway = false,
 	stay_near = {
 		{
-			"farming:cabbage6", "farming:carrot8", "farming:raspberry_4",
+			"farming:cabbage_6", "farming:carrot_8", "farming:raspberry_4",
 			"farming:cucumber_4", "farming:lettuce_5", "farming:beetroot_5",
 			"flowers:dandelion_yellow", "mcl_flowers:tallgrass", "mcl_flowers:tulip_red",
 			"mcl_flowers:sunflower", "mcl_flowers:poppy"

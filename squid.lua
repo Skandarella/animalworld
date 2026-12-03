@@ -29,7 +29,7 @@ mobs:register_mob("animalworld:squid", {
 			"default:sand_with_kelp", "mcl_ocean:bubble_coral", "mcl_ocean:tube_coral",
 			"mcl_ocean:fire_coral", "mcl_ocean:brain_coral", "mcl_ocean:seagrass_gravel",
 			"mcl_ocean:seagrass:sand", "marinara:sand_with_kelp",
-			"default:softcoral_yellow", "marinara:sand_with_seagrass2", "default_clay",
+			"default:softcoral_yellow", "marinara:sand_with_seagrass2", "default:clay",
 			"marinara:sand_with_alage"
 		}, 5
 	},

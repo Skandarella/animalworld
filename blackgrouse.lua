@@ -117,7 +117,15 @@ mobs:register_mob("animalworld:blackgrouse", {
 
 		local pos = self.object:get_pos()
 
-		minetest.add_item(pos, "mobs:egg")
+		-- a bird egg (nandu.lua) that hatches a black grouse when thrown
+		-- (mobs:egg only exists with mobs_animal)
+		local egg = ItemStack("animalworld:egg")
+		local meta = egg:get_meta()
+
+		meta:set_string("hatch", "animalworld:blackgrouse")
+		meta:set_string("description", S("Bird Egg") .. " (" .. S("Black Grouse") .. ")")
+
+		minetest.add_item(pos, egg)
 
 		minetest.sound_play("default_place_node_hard",
 				{pos = pos, max_hear_distance = 5}, true)
@@ -129,13 +137,15 @@ if not mobs.custom_spawn_animalworld then
 	mobs:spawn({
 		name = "animalworld:blackgrouse",
 		nodes = {
-			"naturalbiomes:heath_litter", "mcl_core:dirt_with_grass", "mcl_core:podzol"
+			"naturalbiomes:heath_litter", "mcl_core:dirt_with_grass", "mcl_core:podzol",
+			"default:dirt_with_coniferous_litter"
 		}, 
 		neighbors = {
 			"mcl_flowers:double:fern", "mcl_flowers:fern", "naturalbiomes:heath_grass",
 			"naturalbiomes:heath_grass2", "naturalbiomes:heath_grass3",
 			"naturalbiomes:heatherflower", "naturalbiomes:heatherflower2",
-			"naturalbiomes:heatherflower3"
+			"naturalbiomes:heatherflower3",
+			"default:fern_1", "default:fern_2", "default:fern_3"
 		},
 		min_light = 0,
 		interval = 60,
