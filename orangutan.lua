@@ -29,10 +29,11 @@ mobs:register_mob("animalworld:orangutan", {
 	child_texture = animalworld.multiply_texture("textureorangutanbaby.png", 15),
 	makes_footstep_sound = true,
 	sounds = {
-		random = "animalworld_orangutan2",
-		attack = "animalworld_orangutan",
-		damage = "animalworld_orangutan4",
-		death = "animalworld_orangutan3",
+		-- no orangutan sounds were ever shipped: deeper monkey sounds instead
+		random = {name = "animalworld_monkey", pitch = 0.7},
+		attack = {name = "animalworld_monkey2", pitch = 0.7},
+		damage = {name = "animalworld_monkey3", pitch = 0.7},
+		death = {name = "animalworld_monkey3", pitch = 0.6},
 		distance = 13,
 	},
 	walk_velocity = 1,

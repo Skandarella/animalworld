@@ -879,7 +879,7 @@ minetest.register_node("animalworld:elephanttrophy", {
 
 minetest.register_craft({
 	type = "fuel",
-	recipe = "animalworld:elephantrophy",
+	recipe = "animalworld:elephanttrophy",
 	burntime = 2,
 })
 

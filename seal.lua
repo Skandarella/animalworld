@@ -111,7 +111,7 @@ if not mobs.custom_spawn_animalworld then
 			local nods = minetest.find_nodes_in_area_under_air(
 				{x = pos.x - 4, y = pos.y - 3, z = pos.z - 4},
 				{x = pos.x + 4, y = pos.y + 3, z = pos.z + 4},
-				{"default:snowblock", "default_ice"})
+				{"default:snowblock", "default:ice"})
 
 			if nods and #nods > 0 then
 

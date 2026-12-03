@@ -33,7 +33,7 @@ mobs:register_mob("animalworld:ant", {
 	drops = {
 		{name = "animalworld:ant", chance = 1, min = 1, max = 1},
 	},
-	water_damage = 1,
+	water_damage = 0, -- insects float out of water instead of drowning
 	lava_damage = 4,
 	light_damage = 0,
 	fear_height = 3,

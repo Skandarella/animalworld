@@ -103,10 +103,13 @@ minetest.register_craftitem(":animalworld:escargots", {
 	groups = {food_meat_raw = 1, flammable = 2},
 })
 
-minetest.register_craft({
-	output = "animalworld:escargots",
-	recipe = {
-		{"animalworld:snail", "farming:garlic_clove", "animalworld:butter"}
-	}
-})
+-- garlic only exists with farming redo
+if minetest.registered_items["farming:garlic_clove"] then
+	minetest.register_craft({
+		output = "animalworld:escargots",
+		recipe = {
+			{"animalworld:snail", "farming:garlic_clove", "animalworld:butter"}
+		}
+	})
+end
 

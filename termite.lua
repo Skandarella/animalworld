@@ -32,7 +32,7 @@ mobs:register_mob("animalworld:termite", {
 	drops = {
 		{name = "animalworld:termite", chance = 1, min = 1, max = 1},
 	},
-	water_damage = 1,
+	water_damage = 0, -- insects float out of water instead of drowning
 	lava_damage = 4,
 	light_damage = 0,
 	fear_height = 3,
@@ -335,7 +335,7 @@ minetest.register_node("animalworld:termiteconcretedarkgreen", {
 minetest.register_craft({
 	output = "animalworld:termiteconcretedarkgreen 16",
 	recipe = {
-		{"animalworld:termiteconcrete", "dye:darkgreen", "default:sand"},
+		{"animalworld:termiteconcrete", "dye:dark_green", "default:sand"},
 		{"", "bucket:bucket_water", ""}
 	},
 	replacements = { {"bucket:bucket_water", "bucket:bucket_empty"} }
