@@ -1,0 +1,64 @@
+---
+name: animalworld-conventions
+description: Conventions et structure du mod Luanti animalworld (90 animaux sauvages sur Mobs Redo) - arborescence, namespace global, modèle d'un fichier de mob, règles de spawn, spawn personnalisé, trophées et nourriture, dépendances optionnelles, traductions, suivi de l'amont Codeberg. À charger avant de modifier, relire, tester ou simuler le mod.
+user-invocable: false
+---
+
+# Conventions d'animalworld
+
+Mod **`animalworld`** (« Wilhelmines Animal World ») pour Luanti, jeu cible **Minetest Game** (VoxeLibre en partie prévu). 90 animaux sauvages construits sur **Mobs Redo** (seule dépendance obligatoire). Auteur d'origine Skandarella (licence MIT, `LICENSE.txt`), version de référence : le fork de tenplus1 sur Codeberg, suivi par amelaye.
+
+## La racine EST le mod
+Le dossier racine s'installe tel quel dans `mods/animalworld`. À la racine : uniquement des fichiers du mod. **Jamais** de `tests/`, de `CLAUDE.md`, de mod annexe ni de mod de test : tout l'outillage Claude vit dans `.claude/` (ignoré par Luanti).
+
+## Amont et dépôts
+- `origin` = GitHub amelaye/animalworld ; `codeberg` = https://codeberg.org/tenplus1/animalworld (amont actif).
+- Mise à jour : `git fetch codeberg && git merge codeberg/main` (fast-forward tant qu'on n'a pas de commit propre), puis `lint.sh` et `load_test.sh`, et mettre à jour les références de `luanti-test-debug` si les chiffres changent.
+- Garder les corrections petites et localisées (un mob = un fichier) pour qu'elles restent faciles à proposer en amont ou à fusionner. Ne pas reformater du code qu'on ne modifie pas (espaces en fin de ligne, indentation) : ça noie les diffs.
+
+## Arborescence
+```
+mod.conf              depends = mobs · optional_depends = default, mcl_core, mcl_sounds, bucket, ethereal, xocean,
+                      farming, fishing, hunger_ng, livingcaves
+init.lua              globale `animalworld` (sounds, multiply_texture), détection de spawn.lua, dofile de chaque mob,
+                      puis tundravegetation, trophies, hunger (si hunger_ng), concretecrafting (si default), spawn.lua
+<animal>.lua ×88      un fichier par animal (spider.lua + spidermale.lua, parrot.lua + parrotflying.lua…)
+trophies.lua          trophées, coussins, tapis… (3 000 lignes ; désactivable : animalworld.trophies = false)
+tundravegetation.lua  arbustes de toundra + décorations (désactivable : animalworld.tundravegetation = false)
+hunger.lua            valeurs de satiété hunger_ng
+concretecrafting.lua  murs, escaliers, dalles en béton de termite (appelle walls.register et stairs.*)
+settingtypes.txt      animalworld.trophies, animalworld.tundravegetation
+models/ (Nom.b3d)  textures/ (textureX.png = mob, aX.png = œuf/objet)  sounds/ (animalworld_X.ogg, mono)
+schematics/           animalworld_beavernest.mts (posé par le castor)
+locale/               animalworld.de.tr, .fr.tr, .ru.tr (pas de template.txt)
+```
+
+## Modèle d'un fichier de mob
+```lua
+local S = minetest.get_translator("animalworld")
+mobs:register_mob("animalworld:seal", { type = "animal" | "monster", ... ,
+	textures = animalworld.multiply_texture("textureseal.png", 6),  -- 6 = nombre de meshes du .b3d
+	sounds = {random = "animalworld_seal", ...}, drops = {...}, fly_in = {...}, follow = {...},
+	on_rightclick = function(self, clicker) mobs:feed_tame(...) ... end })
+if not mobs.custom_spawn_animalworld then
+	mobs:spawn({name = "animalworld:seal", nodes = {...}, neighbors = {...}, min_light, interval, chance,
+		active_object_count, min_height, max_height, day_toggle, on_spawn = ...})
+end
+mobs:register_egg("animalworld:seal", S("Seal"), "aseal.png")
+```
+- Les listes `nodes`, `neighbors`, `follow`, `runaway_from` citent volontairement des objets de mods absents (naturalbiomes, livingdesert, livingfloatlands, marinaramobs, mcl_*…) : Mobs Redo ignore les noms inconnus. Mais un mob dont **aucun** nœud de spawn ou voisin n'existe dans Minetest Game n'y apparaît **jamais** (20 mobs aujourd'hui, voir `luanti-test-debug`). Pour qu'un mob apparaisse dans MTG, ajouter au moins un nœud `default:*` à `nodes` **et** à `neighbors`.
+- Mobs « monster » : depuis l'amont 50f60dc, pas de nourriture, d'apprivoisement, de lasso ni de `follow`.
+- Types de déplacement (Mobs Redo) : `fly = true` + eau dans `fly_in` = nageur (avec `air_damage` : meurt hors de l'eau) ; `fly = true` + `"air"` = volant ; sans `fly`, eau dans `fly_in` = amphibie (ou marcheur du fond si `air_damage` > 0, comme le homard).
+- Champs en double dans une même table (`stepheight`, `runaway`…) : la **dernière** valeur gagne. luacheck les signale (W314) ; en corriger un, c'est garder la valeur effective, sauf si l'intention était clairement l'autre.
+- `on_spawn` qui fait apparaître un troupeau : utiliser `mobs:add_mob(pos, {name = …, child = …})`, et des noms de nœuds exacts (`"default:ice"`, pas `"default_ice"`).
+
+## Règles
+- **Une seule globale écrite** : `animalworld`. Exception : `mobs.custom_spawn_animalworld` (vrai si `spawn.lua` existe). Le code utilise `minetest.*` ; garder le style du fichier (`core.*` accepté dans du code neuf).
+- Noms : `animalworld:<objet>`. Chaînes joueur dans `S()` (`S"…"` ou `S("…")`), présentes dans les 3 `.tr`.
+- Sons : Ogg Vorbis **mono** (sinon pas de spatialisation), `animalworld_<nom>.ogg`.
+- Dépendances optionnelles : tout objet ou fonction d'un autre mod derrière `minetest.get_modpath("x")` (ou une recette qui l'utilise). Objets de Minetest Game utilisés sans être déclarés aujourd'hui : `dye`, `wool`, `walls`, `stairs` (via concretecrafting, chargé si `default`) : installés sur le serveur, ne pas les déclarer ni les « corriger ».
+- **Spawn personnalisé** : si `spawn.lua` existe à la racine, tous les `mobs:spawn` par défaut sont sautés et `spawn.lua` est exécuté à la fin. Ne pas versionner de `spawn.lua` (c'est un réglage de serveur).
+- Compatibilité : Luanti ≥ 5.0 (`mod.conf`), Mobs Redo récent (tenplus1). Le serveur de production d'amelaye (Minerland) tourne en Luanti 5.15.1 : un comportement vu seulement en 5.18 n'y est pas garanti.
+
+## Tests
+Voir le skill `luanti-test-debug` (lint, chargement, simulation d'habitat, simulation de spawn, scénarios ad hoc, monde de dev).

@@ -1,0 +1,33 @@
+-- Config luacheck du mod animalworld, utilisée par lint.sh :
+--   luacheck --config .claude/skills/luanti-test-debug/scripts/luacheckrc .
+-- Garder les globales en accord avec READ_OK / WRITE_OK dans lint.sh (fallback sans luacheck).
+std = "luajit"
+max_line_length = false -- le code amont a de longues listes (follow, runaway_from) : pas de limite
+unused_args = false
+exclude_files = {".claude/**", ".git/**"}
+
+globals = {
+	-- Seule globale créée par le mod.
+	"animalworld",
+	-- Champ écrit dans la table de Mobs Redo quand spawn.lua existe (spawn personnalisé).
+	mobs = {fields = {"custom_spawn_animalworld"}, other_fields = true},
+}
+
+read_globals = {
+	-- Moteur Luanti (le mod utilise l'alias historique « minetest »)
+	"core", "minetest", "vector", "ItemStack", "VoxelArea", "VoxelManip",
+	"PseudoRandom", "PcgRandom", "SecureRandom", "PerlinNoise", "PerlinNoiseMap",
+	"ValueNoise", "ValueNoiseMap", "Settings", "AreaStore", "Raycast",
+	"dump", "dump2", "DIR_DELIM", "INIT", "PLATFORM",
+	table = {fields = {"copy", "copy_with_metatables", "indexof", "keyof", "insert_all",
+		"key_value_swap", "shuffle"}},
+	string = {fields = {"split", "trim"}},
+	math = {fields = {"hypot", "sign", "factorial", "round"}},
+	-- Minetest Game (default est optionnel ; stairs et walls sont utilisés par concretecrafting.lua)
+	"default", "stairs", "walls", "doors", "screwdriver", "creative", "dye",
+	"bucket", "xpanes", "beds", "fire", "tnt", "player_api",
+	-- VoxeLibre / MineClone (optionnel)
+	"mcl_sounds", "mcl_core",
+	-- Dépendances optionnelles
+	"hunger_ng", "farming", "ethereal",
+}
