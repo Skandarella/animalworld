@@ -2,7 +2,9 @@
 local S = minetest.get_translator("animalworld")
 
 mobs:register_mob("animalworld:polarbear", {
-	type = "monster",
+	type = animalworld.dangerous_type, -- "monster", or "animal" with animalworld.dangerous_animals
+	follow = animalworld.diet("meat", "fish"), -- "animal" only: tamed with this food
+	on_rightclick = animalworld.tame, -- "animal" only
 	passive = false,
 	attack_type = "dogfight",
 	attack_animals = true,

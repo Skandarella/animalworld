@@ -3,7 +3,9 @@ local S = minetest.get_translator("animalworld")
 local random = math.random
 
 mobs:register_mob("animalworld:termite", {
-	type = "monster",
+	type = animalworld.dangerous_type, -- "monster", or "animal" with animalworld.dangerous_animals
+	follow = animalworld.diet("plants"), -- "animal" only: tamed with this food
+	on_rightclick = animalworld.tame, -- "animal" only
 	passive = false,
 	attack_type = "dogfight",
 	reach = 1,

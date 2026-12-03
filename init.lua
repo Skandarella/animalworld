@@ -342,6 +342,61 @@ animalworld.keep_in_water = function(self, dtime)
 	if changed then self.object:set_velocity(vel) end
 end
 
+-- Dangerous animals (wolf, bear, shark...): "monster" by default, as upstream (cannot be tamed,
+-- removed with only_peaceful_mobs), or "animal" with animalworld.dangerous_animals = animal:
+-- tamed like the other animals, with food that matches their diet
+
+animalworld.dangerous_type = minetest.settings:get("animalworld.dangerous_animals") == "animal"
+	and "animal" or "monster"
+
+local diets = {
+	plants = { -- farming food
+		"farming:wheat", "farming:barley", "farming:corn", "farming:carrot", "farming:potato",
+		"farming:cabbage", "farming:lettuce", "farming:beetroot", "farming:cucumber",
+		"farming:melon_slice", "farming:pumpkin_slice", "farming:blueberries",
+		"farming:raspberries", "farming:blackberry", "farming:grapes", "farming:sugar",
+		"farming:bread", "mcl_farming:wheat_item", "mcl_farming:carrot_item",
+		"mcl_farming:potato_item", "mcl_farming:beetroot_item", "mcl_farming:melon_item",
+		"mcl_farming:sweet_berry"
+	},
+	meat = { -- raw meat
+		"mobs:meat_raw", "mobs:pork_raw", "mobs:mutton_raw", "mobs:chicken_raw", "mobs:rabbit_raw",
+		"animalworld:pork_raw", "animalworld:rabbit_raw", "animalworld:chicken_raw",
+		"animalworld:raw_athropod", "mcl_mobitems:beef", "mcl_mobitems:porkchop",
+		"mcl_mobitems:mutton", "mcl_mobitems:chicken", "mcl_mobitems:rabbit"
+	},
+	fish = { -- raw fish and seafood (group: every ethereal fish)
+		"group:food_fish_raw", "animalworld:rawfish", "animalworld:rawmollusk",
+		"animalworld:whalemeat_raw", "xocean:fish_edible", "mcl_fishing:fish_raw",
+		"mcl_fishing:salmon_raw"
+	}
+}
+
+-- follow list of a dangerous animal from its diets ("plants", "meat", "fish"), nil for a monster
+animalworld.diet = function(...)
+
+	if animalworld.dangerous_type ~= "animal" then return end
+
+	local list = {}
+
+	for _, diet in ipairs({...}) do
+		for _, item in ipairs(diets[diet]) do list[#list + 1] = item end
+	end
+
+	return list
+end
+
+-- right-click of a dangerous animal: fed 4 times it is tamed, then protect or capture (nil for a monster)
+if animalworld.dangerous_type == "animal" then
+
+	animalworld.tame = function(self, clicker)
+
+		if mobs:feed_tame(self, clicker, 4, false, true) then return end
+		if mobs:protect(self, clicker) then return end
+		if mobs:capture_mob(self, clicker, 0, 25, 25, false, nil) then return end
+	end
+end
+
 -- Animals
 
 dofile(path .. "seal.lua")

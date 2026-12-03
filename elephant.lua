@@ -5,7 +5,9 @@ local random = math.random
 mobs:register_mob("animalworld:elephant", {
 	stepheight = 0.6, -- higher lets the engine lift it over fences (1 node high)
 	do_custom = animalworld.respect_fences, -- no landing on fences after a jump
-	type = "monster",
+	type = animalworld.dangerous_type, -- "monster", or "animal" with animalworld.dangerous_animals
+	follow = animalworld.diet("plants"), -- "animal" only: tamed with this food
+	on_rightclick = animalworld.tame, -- "animal" only
 	passive = false,
 	attack_type = "dogfight",
 	attack_animals = true,

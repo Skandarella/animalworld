@@ -3,7 +3,9 @@ local S = minetest.get_translator("animalworld")
 
 mobs:register_mob("animalworld:divingbeetle", {
 	stepheight = 0, -- 1 let the engine lift it out of a tank or up a beach
-	type = "monster",
+	type = animalworld.dangerous_type, -- "monster", or "animal" with animalworld.dangerous_animals
+	follow = animalworld.diet("fish"), -- "animal" only: tamed with this food
+	on_rightclick = animalworld.tame, -- "animal" only
 	passive = false,
 	attack_type = "dogfight",
 	attack_npcs = true,

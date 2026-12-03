@@ -27,7 +27,7 @@ trophies.lua          trophées, coussins, tapis… (3 000 lignes ; désactivabl
 tundravegetation.lua  arbustes de toundra + décorations (désactivable : animalworld.tundravegetation = false)
 hunger.lua            valeurs de satiété hunger_ng
 concretecrafting.lua  murs, escaliers, dalles en béton de termite (appelle walls.register et stairs.*)
-settingtypes.txt      animalworld.trophies, animalworld.tundravegetation
+settingtypes.txt      animalworld.trophies, animalworld.tundravegetation, animalworld.dangerous_animals (monster | animal)
 models/ (Nom.b3d)  textures/ (textureX.png = mob, aX.png = œuf/objet)  sounds/ (animalworld_X.ogg, mono)
 schematics/           animalworld_beavernest.mts (posé par le castor)
 locale/               animalworld.de.tr, .fr.tr, .ru.tr (pas de template.txt)
@@ -47,7 +47,20 @@ end
 mobs:register_egg("animalworld:seal", S("Seal"), "aseal.png")
 ```
 - Les listes `nodes`, `neighbors`, `follow`, `runaway_from` citent volontairement des objets de mods absents (naturalbiomes, livingdesert, livingfloatlands, marinaramobs, mcl_*…) : Mobs Redo ignore les noms inconnus. Mais un mob dont **aucun** nœud de spawn ou voisin n'existe dans Minetest Game n'y apparaît **jamais** (20 mobs aujourd'hui, voir `luanti-test-debug`). Pour qu'un mob apparaisse dans MTG, ajouter au moins un nœud `default:*` à `nodes` **et** à `neighbors`.
-- Mobs « monster » : depuis l'amont 50f60dc, pas de nourriture, d'apprivoisement, de lasso ni de `follow`.
+- **Animaux dangereux** (les 28 qui sont « monster » dans l'amont : ant, bear, beaver, crocodile, divingbeetle, elephant, hippo, hyena, kobra, leopardseal, monitor, mosquito, owl, panda, polarbear, scorpion, shark, snowleopard, spider, spidermale, stellerseagle, stingray, termite, tiger, viper, volverine, wasp, wolf). Le réglage `animalworld.dangerous_animals` choisit leur type :
+  - `monster` (défaut), comme l'amont depuis 50f60dc : ni nourriture, ni apprivoisement, ni lasso, ni `follow` ;
+  - `animal` : ils s'apprivoisent comme les autres animaux, nourris 4 fois (sans reproduction), puis protection et capture au filet ou au lasso (25 %).
+  Dans leur fichier : `type = animalworld.dangerous_type`, `follow = animalworld.diet("meat", …)` et `on_rightclick = animalworld.tame` (init.lua). En mode `monster`, `diet` et `tame` valent nil : le mob est identique à celui de l'amont.
+  Régimes (listes dans init.lua) : `plants` (nourriture de farming, équivalents mcl_farming), `meat` (viandes crues de Mobs Redo, mobs_animal, animalworld, mcl), `fish` (`group:food_fish_raw` pour tous les poissons d'ethereal, poisson, mollusque et baleine d'animalworld, xocean, mcl).
+  Répartition : végétariens elephant, hippo, panda, beaver, termite, ant, wasp ; carnivores wolf, tiger, snowleopard, hyena, volverine, monitor, kobra, viper, scorpion, spider, spidermale, owl, mosquito ; viande + poisson crocodile, polarbear, leopardseal, shark ; poisson stellerseagle, stingray, divingbeetle ; les trois bear.
+  Un nouveau mob dangereux suit le même modèle. Vérifier avec `sim.sh tame`, dans les deux modes.
+  Ce que change le type « animal » dans Mobs Redo :
+  - restent avec `only_peaceful_mobs` ;
+  - sauvegardés quand la zone se décharge (plus de `remove_far_mobs`) ;
+  - apparaissent aussi en zone protégée ;
+  - œufs apprivoisés ;
+  - les autres prédateurs à `attack_animals` les attaquent ;
+  - sauvages et non passifs, ils **attaquent toujours les joueurs**, comme le renard ou le sanglier ; apprivoisés, seulement si on les frappe.
 - Types de déplacement (Mobs Redo) : `fly = true` + eau dans `fly_in` = nageur (avec `air_damage` : meurt hors de l'eau) ; `fly = true` + `"air"` = volant ; sans `fly`, eau dans `fly_in` = amphibie (ou marcheur du fond si `air_damage` > 0, comme le homard).
 - Champs en double dans une même table (`stepheight`, `runaway`…) : la **dernière** valeur gagne. luacheck les signale (W314) ; en corriger un, c'est garder la valeur effective, sauf si l'intention était clairement l'autre.
 - **Oiseaux** : les volants (`fly = true`) et les oiseaux qui planent (`fall_speed = -1` : blackbird, blackgrouse, parrot, roadrunner, robin, toucan). Les oiseaux qui planent gardent la règle anti-clôture de `respect_fences` (ne pas la retirer) ; `keep_clear` ignore pour eux clôtures et murets. Leur modèle 3D est bien plus large que leur boîte de collision : `animalworld.keep_clear` (init.lua) les tient à distance des parois selon `animalworld.model_reach` (demi-largeur du modèle). Un nouvel oiseau ou un modèle changé : mesurer le `.b3d` et compléter la table ; vérifier avec `sim.sh aviary`.
