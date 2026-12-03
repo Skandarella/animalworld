@@ -80,6 +80,73 @@ animalworld.multiply_texture = function(texture, mesh_count)
 	return multi_mesh_texture
 end
 
+-- Keep flying animals clear of walls, used as do_custom (or called from one).
+-- Their 3D models are much wider than their collision box (0.1 to 0.3): a bird
+-- pressed against the glass of an aviary shows its wings, tail or body on the
+-- other side, as if it went through. Mobs Redo does not steer fliers away from
+-- walls, so they spend most of their time against them. Keep the centre at
+-- least the model's half-width (measured in the .b3d files, rest pose) from
+-- any solid node, turning back towards open space. Birds that walk and glide
+-- ignore fences and walls here: respect_fences handles those, and being turned
+-- away from them all the time in a pen makes them hop more and fly over.
+
+animalworld.model_reach = {
+	["animalworld:bat"] = 0.53, ["animalworld:owl"] = 0.57,
+	["animalworld:parrotflying"] = 1.0, -- model 1.41, capped
+	["animalworld:stellerseagle"] = 0.91, ["animalworld:vulture"] = 0.9,
+	["animalworld:puffin"] = 0.41, ["animalworld:dragonfly"] = 0.36,
+	["animalworld:wasp"] = 0.21,
+	-- birds that walk and glide (fall_speed -1)
+	["animalworld:blackbird"] = 0.56, ["animalworld:blackgrouse"] = 0.56,
+	["animalworld:parrot"] = 1.0, -- model 1.41, capped
+	["animalworld:roadrunner"] = 0.71, ["animalworld:robin"] = 0.29,
+	["animalworld:toucan"] = 0.62,
+}
+
+local function is_barrier(pos)
+	local name = minetest.get_node(pos).name
+	return minetest.get_item_group(name, "fence") > 0
+		or minetest.get_item_group(name, "wall") > 0
+end
+
+local function is_solid(pos)
+	local def = minetest.registered_nodes[minetest.get_node(pos).name]
+	return def and def.walkable ~= false
+end
+
+animalworld.keep_clear = function(self)
+
+	local reach = animalworld.model_reach[self.name]
+
+	if not reach or self.health <= 0 or self.state == "die" then return end
+
+	local pos = self.object:get_pos() ; if not pos then return end
+	local cb = self.prop.collisionbox
+	local y = pos.y + (cb[2] + cb[5]) / 2 -- body height
+	local away_x, away_z = 0, 0
+
+	for _, d in ipairs({{1, 0}, {-1, 0}, {0, 1}, {0, -1}}) do
+
+		local p = {x = pos.x + d[1] * reach, y = y, z = pos.z + d[2] * reach}
+
+		if is_solid(p) and (self.fly or not is_barrier(p)) then
+			away_x, away_z = away_x - d[1], away_z - d[2]
+		end
+	end
+
+	if away_x == 0 and away_z == 0 then return end
+
+	local vel = self.object:get_velocity()
+
+	if vel and vel.x * away_x + vel.z * away_z > 0 then return end -- leaving already
+
+	self.delay = 0
+	self:set_yaw(minetest.dir_to_yaw({x = away_x, y = 0, z = away_z})
+			- (self.rotate or 0) + math.random() - 0.5, 0)
+	self.state = "walk"
+	self:set_velocity(self.walk_velocity)
+end
+
 -- Keep walking animals inside fences, used as do_custom (or called from one).
 -- Fences, gates and walls are only 1 node high for collisions (unless the game
 -- enables tall fences), so an animal that is in the air next to one (after a
@@ -88,12 +155,6 @@ end
 -- ahead of it or below it (turning, not braking: Mobs Redo sets the speed again
 -- along the yaw right after do_custom). Walking on the ground is untouched:
 -- Mobs Redo never jumps towards a fence, and stepheight 0.6 cannot climb it.
-
-local function is_barrier(pos)
-	local name = minetest.get_node(pos).name
-	return minetest.get_item_group(name, "fence") > 0
-		or minetest.get_item_group(name, "wall") > 0
-end
 
 animalworld.respect_fences = function(self)
 
@@ -106,6 +167,11 @@ animalworld.respect_fences = function(self)
 	if not self.temp.aw_solo then
 		self.object:set_properties({collide_with_objects = false})
 		self.temp.aw_solo = true
+	end
+
+	-- birds that glide (fall_speed -1): their model must not show through walls
+	if self.fall_speed > -2 then
+		animalworld.keep_clear(self)
 	end
 
 	local vel = self.object:get_velocity()
@@ -141,7 +207,8 @@ animalworld.respect_fences = function(self)
 	end
 end
 
--- Keep small insects (ant, termite, mosquito) out of water, used as do_custom.
+-- Keep small insects (ant, termite, locust, mosquito, wasp, dragonfly) out of
+-- water, used as do_custom.
 -- Mobs Redo only steers clear of water for mobs with water_damage, and its probe
 -- (collisionbox + 0.5 ahead) misses such tiny mobs anyway. Every step, turn back
 -- before water ahead; a flier also climbs away from water just below it. One that
@@ -155,7 +222,8 @@ animalworld.avoid_water = function(self, dtime)
 
 	if self.health <= 0 or self.state == "die" then return end
 
-	animalworld.respect_fences(self) -- ant and termite walk
+	animalworld.respect_fences(self) -- ant, termite and locust walk
+	animalworld.keep_clear(self) -- wasp and dragonfly fly
 
 	local pos = self.object:get_pos()
 	local vel = self.object:get_velocity()

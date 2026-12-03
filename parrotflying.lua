@@ -44,6 +44,7 @@ mobs:register_mob("animalworld:parrotflying", {
 	},
 	jump_height = 6,
 	fly = true,
+	do_custom = animalworld.keep_clear, -- its model must not show through walls
 	stepheight = 3,
 	drops = {
 		{name = "animalworld:chicken_raw", chance = 1, min = 1, max = 1},

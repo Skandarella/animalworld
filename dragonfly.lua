@@ -38,7 +38,8 @@ mobs:register_mob("animalworld:dragonfly", {
 			"marinara:reed_root"
 		}, 4
 	},
-	water_damage = 4,
+	water_damage = 0, -- insects float out of water instead of drowning
+	do_custom = animalworld.avoid_water, -- and keep away from it
 	lava_damage = 4,
 	light_damage = 0,
 	fear_height = 0,

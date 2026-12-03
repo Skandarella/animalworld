@@ -3,7 +3,7 @@ local S = minetest.get_translator("animalworld")
 
 mobs:register_mob("animalworld:locust", {
 	stepheight = 0.6, -- higher lets the engine lift it over fences (1 node high)
-	do_custom = animalworld.respect_fences, -- no landing on fences after a jump
+	do_custom = animalworld.avoid_water, -- keeps it away from water and inside fences
 	type = "animal",
 	passive = true,
 	attack_type = "dogfight",
@@ -54,7 +54,7 @@ mobs:register_mob("animalworld:locust", {
 	drops = {
 		{name = "animalworld:locust", chance = 1, min = 1, max = 1},
 		},
-	water_damage = 1,
+	water_damage = 0, -- insects float out of water instead of drowning
 	lava_damage = 4,
 	light_damage = 0,
 	fear_height = 10,

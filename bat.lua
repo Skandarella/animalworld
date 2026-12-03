@@ -41,6 +41,7 @@ mobs:register_mob("animalworld:bat", {
 	fall_speed = 0,
 	jump_height = 6,
 	fly = true,
+	do_custom = animalworld.keep_clear, -- its model must not show through walls
 	stepheight = 3,
 	drops = {
 		{name = "mobs:leather", chance = 1, min = 0, max = 2},
