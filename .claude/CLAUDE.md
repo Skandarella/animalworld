@@ -10,6 +10,8 @@ Mod Luanti de 90 animaux sauvages sur Mobs Redo. La racine du dépôt **est** le
 | Lint | `.claude/skills/luanti-test-debug/scripts/lint.sh` |
 | Chargement + contenu + règles de spawn | `.claude/skills/luanti-test-debug/scripts/load_test.sh` |
 | Comportement de chaque mob (enclos) | `.claude/skills/luanti-test-debug/scripts/sim.sh habitat [-o sim_mobs=wolf,fox]` |
+| Animaux aquatiques en aquarium | `.claude/skills/luanti-test-debug/scripts/sim.sh aquarium [-o sim_scare=1]` |
+| Enclos clôturés / fosse d'1 bloc | `.claude/skills/luanti-test-debug/scripts/sim.sh pen` · `sim.sh climb` |
 | Où chaque mob peut apparaître (monde v7) | `.claude/skills/luanti-test-debug/scripts/sim.sh spawn` |
 | Scénario ad hoc (fichier dans le scratchpad) | `.claude/skills/luanti-test-debug/scripts/sim.sh /chemin/scenario.lua` |
 | Monde de dev pour jouer | `.claude/skills/luanti-test-debug/scripts/dev_world.sh [--new] [--launch]` |

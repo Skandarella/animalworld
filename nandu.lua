@@ -3,7 +3,7 @@ local S = minetest.get_translator("animalworld")
 local random = math.random
 
 mobs:register_mob("animalworld:nandu", {
-	stepheight = 1,
+	stepheight = 0.6, -- higher lets the engine lift it over fences (1 node high)
 	type = "animal",
 	passive = false,
 	attack_type = "dogfight",
@@ -99,6 +99,7 @@ mobs:register_mob("animalworld:nandu", {
 	end,
 
 	do_custom = function(self, dtime)
+		animalworld.respect_fences(self)
 
 		self.egg_timer = (self.egg_timer or 0) + dtime
 		if self.egg_timer < 10 then return end

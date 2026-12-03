@@ -2,7 +2,8 @@
 local S = minetest.get_translator("animalworld")
 
 mobs:register_mob("animalworld:volverine", {
-	stepheight = 3,
+	stepheight = 0.6, -- higher lets the engine lift it over fences (1 node high)
+	do_custom = animalworld.respect_fences, -- no landing on fences after a jump
 	type = "monster",
 	passive = false,
 	attack_type = "dogfight",
@@ -25,7 +26,7 @@ mobs:register_mob("animalworld:volverine", {
 	run_velocity = 4,
 	runaway = false,
 	jump_height = 6,
-	stepheight = 3,
+	stepheight = 0.6, -- higher lets the engine lift it over fences (1 node high)
 	stay_near = {
 		{
 			"default:pine_needles", "mcl_flowers:double:fern", "mcl_flowers:fern",

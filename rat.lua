@@ -3,7 +3,8 @@ local S = minetest.get_translator("animalworld")
 
 mobs:register_mob("animalworld:rat", {
 	type = "animal",
-	stepheight = 3,
+	stepheight = 0.6, -- higher lets the engine lift it over fences (1 node high)
+	do_custom = animalworld.respect_fences, -- no landing on fences after a jump
 	passive = false,
 	attack_type = "dogfight",
 	attack_npcs = false,

@@ -80,6 +80,200 @@ animalworld.multiply_texture = function(texture, mesh_count)
 	return multi_mesh_texture
 end
 
+-- Keep walking animals inside fences, used as do_custom (or called from one).
+-- Fences, gates and walls are only 1 node high for collisions (unless the game
+-- enables tall fences), so an animal that is in the air next to one (after a
+-- jump, or gliding down for birds) lands on top with its stepheight and walks
+-- off on the other side. While airborne, turn back before a fence, gate or wall
+-- ahead of it or below it (turning, not braking: Mobs Redo sets the speed again
+-- along the yaw right after do_custom). Walking on the ground is untouched:
+-- Mobs Redo never jumps towards a fence, and stepheight 0.6 cannot climb it.
+
+local function is_barrier(pos)
+	local name = minetest.get_node(pos).name
+	return minetest.get_item_group(name, "fence") > 0
+		or minetest.get_item_group(name, "wall") > 0
+end
+
+animalworld.respect_fences = function(self)
+
+	if self.fly or self.health <= 0 or self.state == "die" then return end
+
+	-- Mobs Redo leaves objects solid to each other: animals in a pen climb onto
+	-- each other's backs, and from there onto the fence. Make them pass through
+	-- each other instead (Mobs Redo still pushes them aside from players). Set
+	-- once per activation: self.temp is never saved with the mob.
+	if not self.temp.aw_solo then
+		self.object:set_properties({collide_with_objects = false})
+		self.temp.aw_solo = true
+	end
+
+	local vel = self.object:get_velocity()
+
+	if not vel or vel.y == 0 then return end -- on the ground
+
+	local speed = math.sqrt(vel.x * vel.x + vel.z * vel.z)
+
+	if speed < 0.05 then return end
+
+	local pos = self.object:get_pos() ; if not pos then return end
+	local cb = self.prop.collisionbox
+	local feet = pos.y + cb[2]
+	local d = (cb[4] + 0.5) / speed
+
+	-- a fence from the feet down to 4 nodes below (high jumpers like the
+	-- kangaroo, and birds gliding down with a low fall_speed, pass above it)
+	local function barrier_below(x, z)
+
+		for dy = 0.1, -3.9, -1 do
+
+			if is_barrier({x = x, y = feet + dy, z = z}) then return true end
+		end
+	end
+
+	if barrier_below(pos.x, pos.z)
+	or barrier_below(pos.x + vel.x * d, pos.z + vel.z * d) then
+
+		self.delay = 0
+		self:set_yaw(math.atan2(vel.x, -vel.z) - (self.rotate or 0), 0)
+		vel.x, vel.z = -vel.x, -vel.z
+		self.object:set_velocity(vel)
+	end
+end
+
+-- Keep small insects (ant, termite, mosquito) out of water, used as do_custom.
+-- Mobs Redo only steers clear of water for mobs with water_damage, and its probe
+-- (collisionbox + 0.5 ahead) misses such tiny mobs anyway. Every step, turn back
+-- before water ahead; a flier also climbs away from water just below it. One that
+-- still ends up in water heads for the nearest bank.
+
+local function is_water(pos)
+	return minetest.get_item_group(minetest.get_node(pos).name, "water") > 0
+end
+
+animalworld.avoid_water = function(self, dtime)
+
+	if self.health <= 0 or self.state == "die" then return end
+
+	animalworld.respect_fences(self) -- ant and termite walk
+
+	local pos = self.object:get_pos()
+	local vel = self.object:get_velocity()
+
+	if not pos or not vel then return end
+
+	if is_water(pos) then
+
+		if self.fly and vel.y < 1 then
+			vel.y = 1 ; self.object:set_velocity(vel)
+		end
+
+		-- look for the bank once per second
+		self.water_timer = (self.water_timer or 0) + dtime
+		if self.water_timer < 1 then return end
+		self.water_timer = 0
+
+		local land = minetest.find_nodes_in_area_under_air(
+				vector.offset(pos, -5, -2, -5), vector.offset(pos, 5, 1, 5),
+				{"group:crumbly", "group:cracky", "group:choppy"})
+		local best, best_d
+
+		for _, p in ipairs(land or {}) do
+
+			local d = vector.distance(pos, p)
+
+			if not best_d or d < best_d then best, best_d = p, d end
+		end
+
+		if best then
+			self.delay = 0
+			self:yaw_to_pos(best, 0, 0)
+			self.state = "walk"
+			self:set_animation("walk")
+			self:set_velocity(self.walk_velocity)
+		end
+
+		return
+	end
+
+	-- water ahead (or one node down ahead, for walkers): turn back
+	local speed = math.sqrt(vel.x * vel.x + vel.z * vel.z)
+
+	if speed > 0.05 then
+
+		local ahead = vector.offset(pos, vel.x / speed * 0.6, 0, vel.z / speed * 0.6)
+
+		if is_water(ahead)
+		or (not self.fly and is_water(vector.offset(ahead, 0, -1, 0))) then
+
+			self.delay = 0
+			self:set_yaw(math.atan2(vel.x, -vel.z) - (self.rotate or 0)
+					+ math.random() - 0.5, 0)
+			self:set_velocity(speed)
+			return
+		end
+	end
+
+	-- flier skimming the surface: climb
+	if self.fly and vel.y <= 0 and is_water(vector.offset(pos, 0, -0.75, 0)) then
+		vel.y = 1 ; self.object:set_velocity(vel)
+	end
+end
+
+-- Keep aquatic animals inside their water, used as do_custom.
+-- Mobs Redo keeps the vertical speed a swimmer was given (often towards a random
+-- water node above) and never stops it at the surface, nor at the edge of its
+-- water: they break the surface or leave a tank or a beach, then lose air_damage
+-- every second, and lost health never comes back. Every step, stop rising before
+-- the body leaves the water, and turn back before swimming (or walking, for the
+-- lobster) out of it. Swimmers also need stepheight = 0, otherwise the engine
+-- lifts them onto a tank rim or up a beach, one node at a time.
+
+animalworld.keep_in_water = function(self, dtime)
+
+	if self.health <= 0 or self.state == "die" then return end
+
+	local pos = self.object:get_pos()
+	local vel = self.object:get_velocity()
+
+	if not pos or not vel then return end
+
+	local cb = self.prop.collisionbox
+	local feet = pos.y + cb[2] + 0.1 -- where Mobs Redo looks for standing_in
+
+	-- already out of the water: Mobs Redo handles it (flight correction, air damage)
+	if not is_water({x = pos.x, y = feet, z = pos.z}) then return end
+
+	local changed = false
+
+	-- vertical (swimmers only): keep the whole body under the surface
+	if self.fly and vel.y > 0
+	and not is_water({x = pos.x, y = pos.y + cb[5] + 0.3, z = pos.z}) then
+		vel.y = 0 ; changed = true
+	end
+
+	-- horizontal: look just past the body in the direction of travel
+	local speed = math.sqrt(vel.x * vel.x + vel.z * vel.z)
+
+	if speed > 0.05 then
+
+		local d = (cb[4] + 0.5) / speed
+
+		if not is_water({x = pos.x + vel.x * d, y = feet, z = pos.z + vel.z * d}) then
+
+			-- turn back (set_velocity moves along yaw + rotate), keeping the vertical fix
+			self.delay = 0
+			self:set_yaw(math.atan2(vel.x, -vel.z) - (self.rotate or 0)
+					+ math.random() - 0.5, 0)
+			self.object:set_velocity(vel)
+			self:set_velocity(speed)
+			return
+		end
+	end
+
+	if changed then self.object:set_velocity(vel) end
+end
+
 -- Animals
 
 dofile(path .. "seal.lua")

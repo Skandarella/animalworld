@@ -29,7 +29,8 @@ mobs:register_mob("animalworld:giraffe", {
 	walk_chance = 30,
 	runaway = false,
 	jump_height = 6,
-	stepheight = 1,
+	stepheight = 0.6, -- higher lets the engine lift it over fences (1 node high)
+	do_custom = animalworld.respect_fences, -- no landing on fences after a jump
 	stay_near = {
 		{
 			"naturalbiomes:savanna_flowergrass", "naturalbiomes:savanna_grass",

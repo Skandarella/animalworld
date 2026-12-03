@@ -4,6 +4,7 @@ local random = math.random
 
 mobs:register_mob("animalworld:seal", {
 	stepheight = 0.6,
+	do_custom = animalworld.respect_fences, -- no landing on fences after a jump
 	type = "animal",
 	passive = true,
 	reach = 1,
@@ -38,8 +39,8 @@ mobs:register_mob("animalworld:seal", {
 		"marinaramobs:octopus", "livingcavesmobs:biter",
 		"livingcavesmobs:flesheatingbacteria"
 	},
-	jump_height = 0,
-	stepheight = 1.1,
+	jump_height = 4, -- hops up 1-node steps (stepheight is only 0.6)
+	stepheight = 0.6, -- higher lets the engine lift it over fences (1 node high)
 	stay_near = {
 		{"default:snow", "default:gravel", "mcl_core:snow", "mcl_core:gravel"}, 5
 	},

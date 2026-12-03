@@ -7,7 +7,8 @@
 -- terrestres et amphibies sur la terre ; tous à 3,5 nœuds au moins des murs (un mob de 2 de large posé
 -- contre le verre y est poussé ou y étouffe : artefact du test, pas un défaut du mod).
 -- Mesures par mob : morts (avec le nœud et l'endroit), disparitions, PV minimum, temps hors de l'eau
--- et sorties (nageurs et fond), sorties de l'enclos, distance moyenne parcourue.
+-- et sorties (nageurs et fond), temps passé dans l'eau (terrestres et volants), sorties de l'enclos,
+-- distance moyenne parcourue.
 -- Échec si un mob meurt. L'IA est aléatoire : les chiffres varient d'un lancement à l'autre.
 -- Options (sim.sh -o sim_X=…) : sim_mobs (« wolf,fox » ou sous-chaîne), sim_duration (60),
 -- sim_per_type (2), sim_time (0.5 = midi ; 0 = minuit).
@@ -70,7 +71,7 @@ local function run()
 			end
 			local t = SIM.spawn(m.name, pos)
 			t.mob, t.ox, t.oz = m, ox, oz
-			t.out, t.exits, t.escaped, t.was_out = 0, 0, 0, false
+			t.out, t.exits, t.escaped, t.was_out, t.wet = 0, 0, 0, false, 0
 			if not t.ent then
 				SIM.check(false, "%s : impossible de le faire apparaître", m.short)
 			else
@@ -87,6 +88,9 @@ local function run()
 			t.escaped_once = true
 			t.escaped = t.escaped + 1
 		end
+		if (t.mob.kind == "terrestre" or t.mob.kind == "volant") and SIM.is_water(node) then
+			t.wet = t.wet + 0.25
+		end
 		if t.mob.kind == "nageur" or t.mob.kind == "fond" then
 			if SIM.is_water(node) then
 				t.was_out = false
@@ -102,10 +106,14 @@ local function run()
 		local by = {}
 		for _, t in ipairs(trackers) do
 			local s = by[t.mob.name] or {n = 0, dead = 0, gone = 0, out = 0, exits = 0, escaped = 0, dist = 0,
-				hurt = 0, loss = 0}
+				hurt = 0, loss = 0, wet = 0, wet_n = 0}
 			by[t.mob.name] = s
 			s.n = s.n + 1
 			s.out, s.exits, s.escaped, s.dist = s.out + t.out, s.exits + t.exits, s.escaped + t.escaped, s.dist + t.dist
+			s.wet = s.wet + t.wet
+			if t.wet > 0 then
+				s.wet_n = s.wet_n + 1
+			end
 			-- PV perdus par cet individu (ses PV de départ sont tirés au hasard entre hp_min et hp_max)
 			if not t.dead and (t.minhp or 0) < (t.maxhp or 0) then
 				s.hurt = s.hurt + 1
@@ -113,13 +121,16 @@ local function run()
 			end
 			if t.dead then
 				s.dead = s.dead + 1
-				SIM.log("mort : %s %s", t.mob.short, t.dead)
+				local cl = {}
+				for c, v in pairs(t.causes or {}) do cl[#cl + 1] = ("%s −%g"):format(c, v) end
+				table.sort(cl)
+				SIM.log("mort : %s %s (PV perdus : %s)", t.mob.short, t.dead, table.concat(cl, ", "))
 			elseif t.gone then
 				s.gone = s.gone + 1
 				SIM.log("disparu : %s %s", t.mob.short, t.gone)
 			end
 		end
-		local dead, gone, hurt, escaped, out = 0, 0, 0, 0, 0
+		local dead, gone, hurt, escaped, out, wet = 0, 0, 0, 0, 0, 0
 		for _, m in ipairs(mobs_list) do
 			local s = by[m.name]
 			if s then
@@ -128,6 +139,7 @@ local function run()
 				if s.gone > 0 then flags[#flags + 1] = ("disparus %d"):format(s.gone) end
 				if s.hurt > 0 then flags[#flags + 1] = ("%d blessé(s), jusqu'à -%d PV"):format(s.hurt, s.loss) end
 				if s.out > 1 then flags[#flags + 1] = ("%.1f s hors de l'eau (%d sorties)"):format(s.out, s.exits) end
+				if s.wet > 0 then flags[#flags + 1] = ("%d dans l'eau, %.1f s au total"):format(s.wet_n, s.wet) end
 				if s.escaped > 0 then flags[#flags + 1] = ("%d sorti(s) de l'enclos"):format(s.escaped) end
 				SIM.log("%-14s %-9s distance moy. %5.1f%s", m.short, m.kind, s.dist / s.n,
 					#flags > 0 and "  | " .. table.concat(flags, ", ") or "")
@@ -135,11 +147,12 @@ local function run()
 				if s.hurt > 0 then hurt = hurt + 1 end
 				if s.escaped > 0 then escaped = escaped + 1 end
 				if s.out > 1 then out = out + 1 end
+				if s.wet > 0 then wet = wet + 1 end
 				SIM.check(s.dead == 0, "%s : %d mort(s) sur %d", m.short, s.dead, s.n)
 			end
 		end
-		SIM.finish(("bilan : mobs=%d individus=%d morts=%d disparus=%d blessés=%d nageurs_hors_eau=%d evades=%d duree=%d")
-			:format(#mobs_list, #trackers, dead, gone, hurt, out, escaped, DURATION))
+		SIM.finish(("bilan : mobs=%d individus=%d morts=%d disparus=%d blessés=%d nageurs_hors_eau=%d terrestres_mouilles=%d evades=%d duree=%d")
+			:format(#mobs_list, #trackers, dead, gone, hurt, out, wet, escaped, DURATION))
 	end)
 end
 

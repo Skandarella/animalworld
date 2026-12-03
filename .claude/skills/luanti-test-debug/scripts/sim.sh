@@ -5,6 +5,9 @@
 #
 # Scénarios fournis (dans sim/) :
 #   habitat.lua   chaque mob dans un enclos eau + plage + terre : morts, sorties de l'eau, PV, distance
+#   aquarium.lua  animaux aquatiques en aquarium vide / décoré, PV perdus par cause (sim_scare=1 : joueur)
+#   pen.lua       marcheurs dans des enclos clôturés : évasions, perchés sur la clôture, bonds
+#   climb.lua     marcheurs au fond d'une fosse d'1 bloc : savent-ils encore grimper ?
 #   spawn.lua     monde v7 généré : où chaque mob peut apparaître (nœuds, voisins, hauteur, lumière)
 # Un scénario ad hoc peut être n'importe quel fichier (de préférence dans le scratchpad) :
 #   sim.sh /chemin/mon_scenario.lua

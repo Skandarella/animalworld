@@ -50,9 +50,13 @@ mobs:register_egg("animalworld:seal", S("Seal"), "aseal.png")
 - Mobs « monster » : depuis l'amont 50f60dc, pas de nourriture, d'apprivoisement, de lasso ni de `follow`.
 - Types de déplacement (Mobs Redo) : `fly = true` + eau dans `fly_in` = nageur (avec `air_damage` : meurt hors de l'eau) ; `fly = true` + `"air"` = volant ; sans `fly`, eau dans `fly_in` = amphibie (ou marcheur du fond si `air_damage` > 0, comme le homard).
 - Champs en double dans une même table (`stepheight`, `runaway`…) : la **dernière** valeur gagne. luacheck les signale (W314) ; en corriger un, c'est garder la valeur effective, sauf si l'intention était clairement l'autre.
+- Marcheurs (sans `fly`) : `stepheight = 0.6` au plus (au-delà, le moteur les hisse sur les clôtures d'1 nœud et ils s'échappent des enclos), `jump_height` ≥ 3 pour qu'ils grimpent un bloc en sautant (Mobs Redo ignore `jump = false` ; 0 = ne saute jamais), et `do_custom = animalworld.respect_fences` (init.lua : se traversent entre eux, demi-tour en l'air devant une clôture). S'il a déjà un `do_custom`, y appeler `animalworld.respect_fences(self)`. Vérifier avec `sim.sh pen` et `sim.sh climb`.
+- Animaux aquatiques (nageurs et homard) : `do_custom = animalworld.keep_in_water` (init.lua) pour ne pas percer la surface ni quitter l'eau, et `stepheight = 0` pour les nageurs (sinon le moteur les hisse sur un rebord d'aquarium ou une plage). Un nouvel animal aquatique doit avoir les deux ; s'il a déjà un `do_custom`, y appeler `animalworld.keep_in_water(self, dtime)`.
+- Insectes terrestres ou volants qui doivent rester au sec : `water_damage = 0` + `do_custom = animalworld.avoid_water` (défini dans init.lua, utilisé par ant, termite, mosquito). Un mob qui a déjà un `do_custom` doit appeler `animalworld.avoid_water(self, dtime)` depuis le sien.
 - `on_spawn` qui fait apparaître un troupeau : utiliser `mobs:add_mob(pos, {name = …, child = …})`, et des noms de nœuds exacts (`"default:ice"`, pas `"default_ice"`).
 
 ## Règles
+- **Fins de ligne** : presque tous les fichiers de mobs sont en **CRLF** (Windows), `init.lua` est en LF. Garder le format du fichier : un remplacement avec `sed`/`perl` qui avale `\r` ou ajoute `\n` mélange les deux et pollue les diffs. Contrôle : `grep -c $'\r$' f.lua` doit valoir le nombre de lignes (CRLF) ou 0 (LF).
 - **Une seule globale écrite** : `animalworld`. Exception : `mobs.custom_spawn_animalworld` (vrai si `spawn.lua` existe). Le code utilise `minetest.*` ; garder le style du fichier (`core.*` accepté dans du code neuf).
 - Noms : `animalworld:<objet>`. Chaînes joueur dans `S()` (`S"…"` ou `S("…")`), présentes dans les 3 `.tr`.
 - Sons : Ogg Vorbis **mono** (sinon pas de spatialisation), `animalworld_<nom>.ogg`.

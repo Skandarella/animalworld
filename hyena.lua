@@ -3,7 +3,8 @@ local S = minetest.get_translator("animalworld")
 local random = math.random
 
 mobs:register_mob("animalworld:hyena", {
-	stepheight = 2,
+	stepheight = 0.6, -- higher lets the engine lift it over fences (1 node high)
+	do_custom = animalworld.respect_fences, -- no landing on fences after a jump
 	type = "monster",
 	passive = false,
 	attack_type = "dogfight",
@@ -27,7 +28,7 @@ mobs:register_mob("animalworld:hyena", {
 	run_velocity = 3,
 	runaway = false,
 	jump_height = 6,
-	stepheight = 2,
+	stepheight = 0.6, -- higher lets the engine lift it over fences (1 node high)
 	drops = {
 		{name = "mobs:meat_raw", chance = 1, min = 1, max = 1},
 		{name = "animalworld:hyenacorpse", chance = 7, min = 1, max = 1},

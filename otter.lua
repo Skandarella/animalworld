@@ -36,8 +36,9 @@ mobs:register_mob("animalworld:otter", {
 		"marinaramobs:octopus", "livingcavesmobs:biter",
 		"livingcavesmobs:flesheatingbacteria"
 	},
-	jump_height = 0,
-	stepheight = 1,
+	jump_height = 4, -- hops up 1-node steps (stepheight is only 0.6)
+	stepheight = 0.6, -- higher lets the engine lift it over fences (1 node high)
+	do_custom = animalworld.respect_fences, -- no landing on fences after a jump
 	stay_near = {
 		{
 			"flowers:waterlily", "naturalbiomes:alderswamp_reed3",

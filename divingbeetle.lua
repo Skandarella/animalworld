@@ -2,7 +2,7 @@
 local S = minetest.get_translator("animalworld")
 
 mobs:register_mob("animalworld:divingbeetle", {
-	stepheight = 1,
+	stepheight = 0, -- 1 let the engine lift it out of a tank or up a beach
 	type = "monster",
 	passive = false,
 	attack_type = "dogfight",
@@ -36,6 +36,7 @@ mobs:register_mob("animalworld:divingbeetle", {
 	floats = 0,
 	fly = true,
 	water_damage = 0,
+	do_custom = animalworld.keep_in_water, -- no breaking the surface or leaving the water
 	lava_damage = 5,
 	air_damage = 1,
 	light_damage = 0,

@@ -2,7 +2,8 @@
 local S = minetest.get_translator("animalworld")
 
 mobs:register_mob("animalworld:clamydosaurus", {
-	stepheight = 3,
+	stepheight = 0.6, -- higher lets the engine lift it over fences (1 node high)
+	do_custom = animalworld.respect_fences, -- no landing on fences after a jump
 	type = "animal",
 	passive = true,
 	reach = 1,
@@ -37,7 +38,7 @@ mobs:register_mob("animalworld:clamydosaurus", {
 		"livingcavesmobs:flesheatingbacteria"
 	},
 	jump_height = 6,
-	stepheight = 5,
+	stepheight = 0.6, -- higher lets the engine lift it over fences (1 node high)
 	stay_near = {
 		{
 			"naturalbiomes:outback_rock", "mcl_core:deadbush", "mcl_core:cactus",

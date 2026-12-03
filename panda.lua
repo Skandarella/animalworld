@@ -2,7 +2,8 @@
 local S = minetest.get_translator("animalworld")
 
 mobs:register_mob("animalworld:panda", {
-	stepheight = 1,
+	stepheight = 0.6, -- higher lets the engine lift it over fences (1 node high)
+	do_custom = animalworld.respect_fences, -- no landing on fences after a jump
 	type = "monster",
 	passive = false,
 	attack_type = "dogfight",
@@ -26,7 +27,7 @@ mobs:register_mob("animalworld:panda", {
 	runaway = false,
 	jump = false,
 	jump_height = 6,
-	stepheight = 6,
+	stepheight = 0.6, -- higher lets the engine lift it over fences (1 node high)
 	stay_near = {
 		{
 			"naturalbiomes:bamboo_leaves", "naturalbiomes:bambooforest_groundgrass",

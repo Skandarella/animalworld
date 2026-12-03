@@ -2,7 +2,8 @@
 local S = minetest.get_translator("animalworld")
 
 mobs:register_mob("animalworld:iguana", {
-	stepheight = 2,
+	stepheight = 0.6, -- higher lets the engine lift it over fences (1 node high)
+	do_custom = animalworld.respect_fences, -- no landing on fences after a jump
 	type = "animal",
 	passive = false,
 	attack_type = "dogfight",
@@ -29,7 +30,7 @@ mobs:register_mob("animalworld:iguana", {
 	},
 	walk_velocity = 1,
 	run_velocity = 2,
-	jump_height = 0,
+	jump_height = 4, -- hops up 1-node steps (stepheight is only 0.6)
 	pushable = true,
 	follow = {
 		"ethereal:banana_single", "mcl_farming:beetroot_item", "mcl_farming:carrot_item",

@@ -53,6 +53,7 @@ mobs:register_mob("animalworld:seahorse", {
 	},
 	stepheight = 0,
 	water_damage = 0,
+	do_custom = animalworld.keep_in_water, -- no breaking the surface or leaving the water
 	air_damage = 1,
 	lava_damage = 4,
 	light_damage = 0,

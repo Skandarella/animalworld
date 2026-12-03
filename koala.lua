@@ -2,7 +2,8 @@
 local S = minetest.get_translator("animalworld")
 
 mobs:register_mob("animalworld:koala", {
-	stepheight = 1,
+	stepheight = 0.6, -- higher lets the engine lift it over fences (1 node high)
+	do_custom = animalworld.respect_fences, -- no landing on fences after a jump
 	type = "animal",
 	passive = false,
 	attack_type = "dogfight",
@@ -29,7 +30,7 @@ mobs:register_mob("animalworld:koala", {
 	run_velocity = 1,
 	jump = false,
 	jump_height = 8,
-	stepheight = 8,
+	stepheight = 0.6, -- higher lets the engine lift it over fences (1 node high)
 	pushable = true,
 	follow = {"naturalbiomes:outback_leaves", "mcl_core:leaves"},
 	view_range = 6,

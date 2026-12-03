@@ -55,6 +55,7 @@ mobs:register_mob("animalworld:manatee", {
 		{name = "mobs:meat_raw", chance = 1, min = 1, max = 1},
 	},
 	water_damage = 0,
+	do_custom = animalworld.keep_in_water, -- no breaking the surface or leaving the water
 	lava_damage = 4,
 	light_damage = 0,
 	fear_height = 2,

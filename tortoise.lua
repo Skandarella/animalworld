@@ -2,7 +2,8 @@
 local S = minetest.get_translator("animalworld")
 
 mobs:register_mob("animalworld:tortoise", {
-	stepheight = 1,
+	stepheight = 0.6, -- higher lets the engine lift it over fences (1 node high)
+	do_custom = animalworld.respect_fences, -- no landing on fences after a jump
 	type = "animal",
 	passive = false,
 	reach = 1,
@@ -37,7 +38,7 @@ mobs:register_mob("animalworld:tortoise", {
 		"marinaramobs:jellyfish", "marinaramobs:octopus", "livingcavesmobs:biter",
 		"livingcavesmobs:flesheatingbacteria"
 	},
-	jump_height = 0,
+	jump_height = 4, -- hops up 1-node steps (stepheight is only 0.6)
 	stay_near = {
 		{
 			"default:marram_grass_1", "mcl_core:dirt_with_grass",

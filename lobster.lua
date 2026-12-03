@@ -74,6 +74,7 @@ mobs:register_mob("animalworld:lobster", {
 	},
 	floats = 0,
 	water_damage = 0,
+	do_custom = animalworld.keep_in_water, -- no breaking the surface or leaving the water
 	lava_damage = 5,
 	air_damage = 1,
 	light_damage = 0,

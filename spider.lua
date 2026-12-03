@@ -2,7 +2,8 @@
 local S = minetest.get_translator("animalworld")
 
 mobs:register_mob("animalworld:spider", {
-	stepheight = 4,
+	stepheight = 0.6, -- higher lets the engine lift it over fences (1 node high)
+	do_custom = animalworld.respect_fences, -- no landing on fences after a jump
 	type = "monster",
 	passive = false,
 	attack_type = "shoot",
@@ -29,8 +30,8 @@ mobs:register_mob("animalworld:spider", {
 	walk_velocity = 1,
 	run_velocity = 3,
 	runaway = false,
-	jump_height = 0,
-	stepheight = 4,
+	jump_height = 4, -- hops up 1-node steps (stepheight is only 0.6)
+	stepheight = 0.6, -- higher lets the engine lift it over fences (1 node high)
 	stay_near = {
 		{
 			"livingcaves:spiderweb", "livingcaves:spiderweb2", "livingcaves:spiderweb3",

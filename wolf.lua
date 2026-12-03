@@ -3,7 +3,8 @@ local S = minetest.get_translator("animalworld")
 local random = math.random
 
 mobs:register_mob("animalworld:wolf", {
-	stepheight = 2,
+	stepheight = 0.6, -- higher lets the engine lift it over fences (1 node high)
+	do_custom = animalworld.respect_fences, -- no landing on fences after a jump
 	type = "monster",
 	passive = false,
 	attack_type = "dogfight",
@@ -35,7 +36,7 @@ mobs:register_mob("animalworld:wolf", {
 	run_velocity = 3,
 	runaway = false,
 	jump_height = 6,
-	stepheight = 2,
+	stepheight = 0.6, -- higher lets the engine lift it over fences (1 node high)
 	stay_near = {
 		{
 			"default:fern_1", "default:fern_2", "mcl_flowers:double:fern",

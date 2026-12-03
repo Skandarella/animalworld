@@ -2,7 +2,8 @@
 local S = minetest.get_translator("animalworld")
 
 mobs:register_mob("animalworld:beaver", {
-	stepheight = 1,
+	stepheight = 0.6, -- higher lets the engine lift it over fences (1 node high)
+	do_custom = animalworld.respect_fences, -- no landing on fences after a jump
 	type = "monster",
 	passive = false,
 	attack_type = "dogfight",
@@ -23,7 +24,7 @@ mobs:register_mob("animalworld:beaver", {
 	run_velocity = 2,
 	runaway = false,
 	jump_height = 6,
-	stepheight = 2,
+	stepheight = 0.6, -- higher lets the engine lift it over fences (1 node high)
 	stay_near = {{"animalworld:beaver_nest"}, 4},
 	drops = {
 		{name = "mobs:meat_raw", chance = 1, min = 1, max = 1},

@@ -3,7 +3,8 @@ local S = minetest.get_translator("animalworld")
 local random = math.random
 
 mobs:register_mob("animalworld:muskox", {
-	stepheight = 2,
+	stepheight = 0.6, -- higher lets the engine lift it over fences (1 node high)
+	do_custom = animalworld.respect_fences, -- no landing on fences after a jump
 	type = "animal",
 	passive = false,
 	attack_type = "dogfight",

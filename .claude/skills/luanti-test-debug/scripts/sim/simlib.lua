@@ -14,9 +14,11 @@
 --   SIM.is_water(name)                   vrai si le nœud est de l'eau (groupe water)
 --   SIM.build(p1, p2, fn)                VoxelManip : fn(x, y, z) rend un nom de nœud ou nil (inchangé)
 --   SIM.prepare(p1, p2, cb)              génère, charge de force et active la zone, puis cb()
---   SIM.spawn(name, pos)                 fait apparaître un mob suivi (tracker) ; sans expiration
+--   SIM.spawn(name, pos)                 fait apparaître un mob suivi (tracker) ; sans expiration ;
+--                                        t.causes = PV perdus par cause (« environment:air »…)
 --   SIM.watch(trackers, duree, cb_pas, cb_fin)  échantillonne toutes les 0,25 s : position, distance,
---                                        PV mini, mort ou disparition ; cb_pas(t, tracker, pos, node)
+--                                        PV mini, mort ou disparition ; cb_pas(t, tracker, pos, node),
+--                                        node = nœud où Mobs Redo lit standing_in
 --   SIM.check(cond, fmt, ...)            enregistre un échec si cond est faux (ne s'arrête pas)
 --   SIM.finish([resume])                 « RESULT ok|fail : resume » puis arrêt du serveur
 local SIM = {}
@@ -126,11 +128,23 @@ end
 function SIM.spawn(name, pos)
 	local obj = core.add_entity(pos, name)
 	local ent = obj and obj:get_luaentity()
+	local t = {name = name, obj = obj, ent = ent, start = pos, dist = 0, minhp = ent and ent.health,
+		maxhp = ent and ent.health, dead = nil, gone = nil, causes = {}}
 	if ent then
 		ent.lifetimer = 20001 -- comme si un joueur était proche : Mobs Redo ne le fait pas expirer
+		-- Mobs Redo appelle check_for_death(cause) après chaque dégât : on note les PV perdus par cause
+		-- (« environment:air », « suffocation:default:glass », « punch »…) dans t.causes
+		local orig, last = ent.check_for_death, ent.health
+		ent.check_for_death = function(self, cause)
+			if self.health < last then
+				local key = (cause and cause.type or "?") .. (cause and cause.node and ":" .. cause.node or "")
+				t.causes[key] = (t.causes[key] or 0) + (last - self.health)
+			end
+			last = self.health
+			return orig(self, cause)
+		end
 	end
-	return {name = name, obj = obj, ent = ent, start = pos, dist = 0, minhp = ent and ent.health,
-		maxhp = ent and ent.health, dead = nil, gone = nil}
+	return t
 end
 
 function SIM.watch(trackers, duration, on_step, on_done)
@@ -160,7 +174,11 @@ function SIM.watch(trackers, duration, on_step, on_done)
 						end
 						m.last = pos
 						if on_step then
-							on_step(t, m, pos, core.get_node(vector.round(pos)).name)
+							-- nœud là où Mobs Redo cherche standing_in (bas de la collisionbox + 0,1) : un
+							-- arrondi de la position tombe dans le fond pour un mob dont la boîte part de 0
+							local cb = m.ent.prop and m.ent.prop.collisionbox
+							local feet = vector.new(pos.x, pos.y + (cb and cb[2] or 0) + 0.1, pos.z)
+							on_step(t, m, pos, core.get_node(feet).name)
 						end
 					end
 				end

@@ -35,6 +35,7 @@ mobs:register_mob("animalworld:mosquito", {
 	jump_height = 6,
 	stepheight = 3,
 	water_damage = 0, -- insects float out of water instead of drowning
+	do_custom = animalworld.avoid_water, -- and keep away from it
 	lava_damage = 4,
 	light_damage = 0,
 	fear_height = 0,

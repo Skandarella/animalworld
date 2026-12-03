@@ -29,8 +29,9 @@ mobs:register_mob("animalworld:scorpion", {
 			"livingdesert:cactus3", "livingdesert:cactus2", "livingdesert:cactus4"
 		}, 4
 	},
-	jump_height = 0,
-	stepheight = 3,
+	jump_height = 4, -- hops up 1-node steps (stepheight is only 0.6)
+	stepheight = 0.6, -- higher lets the engine lift it over fences (1 node high)
+	do_custom = animalworld.respect_fences, -- no landing on fences after a jump
 	drops = {
 		{name = "animalworld:raw_athropod", chance = 1, min = 0, max = 2},
 	},

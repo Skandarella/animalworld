@@ -30,7 +30,8 @@ mobs:register_mob("animalworld:ibex", {
 	walk_chance = 20,
 	runaway = false,
 	jump_height = 6,
-	stepheight = 3,
+	stepheight = 0.6, -- higher lets the engine lift it over fences (1 node high)
+	do_custom = animalworld.respect_fences, -- no landing on fences after a jump
 	stay_near = {
 		{
 			"naturalbiomes:alpine_grass1", "naturalbiomes:alpine_grass2",

@@ -90,7 +90,8 @@ mobs:register_mob("animalworld:yak", {
 		{"group:grass", "air", 0},
 		{"default:dirt_with_grass", "default:dirt", -1}
 	},
-	stepheight = 2,
+	stepheight = 0.6, -- higher lets the engine lift it over fences (1 node high)
+	do_custom = animalworld.respect_fences, -- no landing on fences after a jump
 	fear_height = 3,
 	stay_near = {
 		{

@@ -30,7 +30,8 @@ mobs:register_mob("animalworld:indianrhino", {
 	runaway = false,
 	knock_back = false,
 	jump_height = 6,
-	stepheight = 2,
+	stepheight = 0.6, -- higher lets the engine lift it over fences (1 node high)
+	do_custom = animalworld.respect_fences, -- no landing on fences after a jump
 	stay_near = {
 		{
 			"naturalbiomes:savanna_flowergrass", "naturalbiomes:savanna_grass",

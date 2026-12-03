@@ -2,7 +2,8 @@
 local S = minetest.get_translator("animalworld")
 
 mobs:register_mob("animalworld:crocodile", {
-	stepheight = 1,
+	stepheight = 0.6, -- higher lets the engine lift it over fences (1 node high)
+	do_custom = animalworld.respect_fences, -- no landing on fences after a jump
 	type = "monster",
 	passive = false,
 	attack_type = "dogfight",
@@ -25,8 +26,8 @@ mobs:register_mob("animalworld:crocodile", {
 	walk_velocity = 1,
 	run_velocity = 2,
 	runaway = false,
-	jump_height = 0.5,
-	stepheight = 1,
+	jump_height = 4, -- hops up 1-node steps (stepheight is only 0.6)
+	stepheight = 0.6, -- higher lets the engine lift it over fences (1 node high)
 	stay_near = {
 		{
 			"default:dry_grass_1", "default:dry_grass_2", "default:dry_grass_3",

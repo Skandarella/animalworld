@@ -3,7 +3,8 @@ local S = minetest.get_translator("animalworld")
 local random = math.random
 
 mobs:register_mob("animalworld:goose", {
-	stepheight = 6,
+	stepheight = 0.6, -- higher lets the engine lift it over fences (1 node high)
+	do_custom = animalworld.respect_fences, -- no landing on fences after a jump
 	type = "animal",
 	passive = true,
 	attack_type = "dogfight",
@@ -43,7 +44,7 @@ mobs:register_mob("animalworld:goose", {
 		"livingcavesmobs:flesheatingbacteria"
 	},
 	jump_height = 6,
-	stepheight = 1,
+	stepheight = 0.6, -- higher lets the engine lift it over fences (1 node high)
 	stay_near = {
 		{
 			"naturalbiomes:alderswamp_reed3", "naturalbiomes:alderswamp_reed2",

@@ -27,12 +27,13 @@ mobs:register_mob("animalworld:termite", {
 	run_velocity = 0.7,
 	runaway = false,
 	stay_near = {"animalworld:termitemould", 3},
-	jump_height = 0,
-	stepheight = 3,
+	jump_height = 4, -- hops up 1-node steps (stepheight is only 0.6)
+	stepheight = 0.6, -- higher lets the engine lift it over fences (1 node high)
 	drops = {
 		{name = "animalworld:termite", chance = 1, min = 1, max = 1},
 	},
 	water_damage = 0, -- insects float out of water instead of drowning
+	do_custom = animalworld.avoid_water, -- and keep away from it
 	lava_damage = 4,
 	light_damage = 0,
 	fear_height = 3,
