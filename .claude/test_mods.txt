@@ -1,8 +1,0 @@
-# Mods activés en plus d'animalworld par les scripts de test (une entrée par ligne, # pour commenter).
-#  - un NOM de mod : il doit être installé dans ~/Library/Application Support/minetest/mods/ ;
-#  - un CHEMIN (contient un « / », ~ accepté) : le mod est lié dans le monde de test, sans installation.
-# On peut aussi passer des chemins à la volée : EXTRA_WORLDMODS=chemin1:chemin2 <script>.
-# Les mods de Minetest Game (default, bucket, stairs, walls, farming…) sont chargés automatiquement.
-
-# Mobs Redo : seule dépendance obligatoire (clone local de tenplus1, version 20261114, lecture seule).
-~/Documents/Awards/.audit_src/mobs
