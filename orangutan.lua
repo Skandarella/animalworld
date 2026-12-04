@@ -49,6 +49,7 @@ mobs:register_mob("animalworld:orangutan", {
 		"naturalbiomes:cowberry", "naturalbiomes:banana", "naturalbiomes:banana_bunch",
 		"farming:blueberries", "ethereal:orange", "livingdesert:figcactus_fruit",
 		"livingfloatlands:paleojungle_clubmoss_fruit", "ethereal:banana",
+		"ethereal:banana_bunch", "ethereal:banana_bread", "group:food_banana",
 		"livingdesert:date_palm_fruits", "farming:melon_slice", "naturalbiomes:wildrose",
 		"naturalbiomes:banana"
 	},
