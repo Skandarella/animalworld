@@ -1,16 +1,20 @@
+
 local S = minetest.get_translator("animalworld")
 
 mobs:register_mob("animalworld:spider", {
-stepheight = 4,
-	type = "monster",
+	stepheight = 0.6, -- higher lets the engine lift it over fences (1 node high)
+	do_custom = animalworld.respect_fences, -- no landing on fences after a jump
+	type = animalworld.dangerous_type, -- "monster", or "animal" with animalworld.dangerous_animals
+	follow = animalworld.diet("meat"), -- "animal" only: tamed with this food
+	on_rightclick = animalworld.tame, -- "animal" only
 	passive = false,
 	attack_type = "shoot",
 	shoot_interval = 0.5,
 	arrow = "animalworld:silk_arrow",
-	shoot_offset = 2,
+	shoot_offset = 0.15,
 	attack_animals = true,
 	reach = 6,
-        damage = 6,
+	damage = 6,
 	hp_min = 10,
 	hp_max = 35,
 	armor = 100,
@@ -18,9 +22,7 @@ stepheight = 4,
 	visual = "mesh",
 	mesh = "Spider.b3d",
 	visual_size = {x = 0.3, y = 0.3},
-	textures = {
-		{"texturespider.png"},
-	},
+	textures = animalworld.multiply_texture("texturespider.png", 35),
 	sounds = {
 		random = "animalworld_spider",
 		attack = "animalworld_spider",
@@ -30,10 +32,15 @@ stepheight = 4,
 	walk_velocity = 1,
 	run_velocity = 3,
 	runaway = false,
-	jump = true,
-        jump_height = 0,
-	stepheight = 4,
-	stay_near = {{"livingcaves:spiderweb", "livingcaves:spiderweb2", "livingcaves:spiderweb3", "livingcaves:spiderweb4", "livingcaves:spiderweb5", "livingcaves:spiderweb6", "livingcaves:spiderweb7", "livingcaves:spiderweb8", "livingcaves:spiderweb9"}, 3},
+	jump_height = 4, -- hops up 1-node steps (stepheight is only 0.6)
+	stepheight = 0.6, -- higher lets the engine lift it over fences (1 node high)
+	stay_near = {
+		{
+			"livingcaves:spiderweb", "livingcaves:spiderweb2", "livingcaves:spiderweb3",
+			"livingcaves:spiderweb4", "livingcaves:spiderweb5", "livingcaves:spiderweb6",
+			"livingcaves:spiderweb7", "livingcaves:spiderweb8", "livingcaves:spiderweb9"
+		}, 3
+	},
 	drops = {
 		{name = "animalworld:raw_athropod", chance = 1, min = 0, max = 2},
 		{name = "wool:white", chance = 1, min = 0, max = 2},
@@ -62,23 +69,24 @@ stepheight = 4,
 
 
 if not mobs.custom_spawn_animalworld then
-mobs:spawn({
-	name = "animalworld:spider",
-	nodes = {"default:stone", "default:desert_stone", "default:sandstone", "mcl_core:stone", "mcl_core:granite"},
-	min_light = 0,
-	interval = 60,
-	chance = 8000, -- 15000
-	active_object_count = 2,
-	min_height = -30,
-	max_height = 1,
-})
+	mobs:spawn({
+		name = "animalworld:spider",
+		nodes = {
+			"default:stone", "default:desert_stone", "default:sandstone",
+			"mcl_core:stone", "mcl_core:granite"
+		},
+		min_light = 0,
+		interval = 60,
+		chance = 8000,
+		active_object_count = 2,
+		min_height = -30,
+		max_height = 1,
+	})
 end
 
 
 mobs:register_egg("animalworld:spider", S("Spider"), "aspider.png")
 
-
-mobs:alias_mob("animalworld:spider", "animalworld:spider") -- compatiblity
 
 -- raw athropod
 minetest.register_craftitem(":animalworld:raw_athropod", {
@@ -88,7 +96,7 @@ minetest.register_craftitem(":animalworld:raw_athropod", {
 	groups = {food_meat_raw = 1, flammable = 2},
 })
 
--- mese arrow (weapon)
+-- arrow (weapon)
 mobs:register_arrow("animalworld:silk_arrow", {
 	visual = "sprite",
 --	visual = "wielditem",
@@ -130,4 +138,3 @@ minetest.register_craft({
 	recipe = "animalworld:raw_athropod",
 	cooktime = 5,
 })
-
