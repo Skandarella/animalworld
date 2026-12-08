@@ -1,15 +1,12 @@
-
 local S = minetest.get_translator("animalworld")
 
 mobs:register_mob("animalworld:scorpion", {
-	type = animalworld.dangerous_type, -- "monster", or "animal" with animalworld.dangerous_animals
-	follow = animalworld.diet("meat"), -- "animal" only: tamed with this food
-	on_rightclick = animalworld.tame, -- "animal" only
+	type = "monster",
 	passive = false,
-	attack_type = "dogfight",
+        attack_type = "dogfight",
 	attack_animals = true,
 	reach = 2,
-	damage = 10,
+        damage = 10,
 	hp_min = 5,
 	hp_max = 30,
 	armor = 100,
@@ -17,23 +14,20 @@ mobs:register_mob("animalworld:scorpion", {
 	visual = "mesh",
 	mesh = "Scorpion.b3d",
 	visual_size = {x = 1, y = 1},
-	textures = animalworld.multiply_texture("texturescorpion.png", 30),
+	textures = {
+		{"texturescorpion.png"},
+	},
+	sounds = {
+	},
 	makes_footstep_sound = true,
 	view_range = 5,
 	walk_velocity = 0.5,
 	run_velocity = 2,
 	runaway = false,
-	stay_near = {
-		{
-			"livingdesert:date_palm_leaves", "mcl_core:deadbush", "mcl_core:cactus",
-			"livingdesert:yucca", "default:dry_shrub", "livingdesert:figcactus_trunk",
-			"livingdesert:coldsteppe_grass1", "livingdesert:cactus",
-			"livingdesert:cactus3", "livingdesert:cactus2", "livingdesert:cactus4"
-		}, 4
-	},
-	jump_height = 4, -- hops up 1-node steps (stepheight is only 0.6)
-	stepheight = 0.6, -- higher lets the engine lift it over fences (1 node high)
-	do_custom = animalworld.respect_fences, -- no landing on fences after a jump
+        stay_near = {{"livingdesert:date_palm_leaves", "mcl_core:deadbush", "mcl_core:cactus", "livingdesert:yucca", "default:dry_shrub", "livingdesert:figcactus_trunk", "livingdesert:coldsteppe_grass1", "livingdesert:cactus", "livingdesert:cactus3", "livingdesert:cactus2", "livingdesert:cactus4"}, 4},
+	jump = true,
+        jump_height = 0,
+	stepheight = 3,
 	drops = {
 		{name = "animalworld:raw_athropod", chance = 1, min = 0, max = 2},
 	},
@@ -61,31 +55,18 @@ mobs:register_mob("animalworld:scorpion", {
 
 
 if not mobs.custom_spawn_animalworld then
-	mobs:spawn({
-		name = "animalworld:scorpion",
-		nodes = {
-			"default:desert_sand", "mcl_core:sand", "mcl_core:redsand",
-			"default:desert_sandstone", "default:sandstone", "ethereal:dry_dirt",
-			"ethereal:fiery_dirt", "naturalbiomes:bambooforest_litter",
-			"livingdesert:coldsteppe_ground"
-		},
-		neighbors = {
-			"livingdesert:date_palm_leaves", "mcl_core:deadbush", "mcl_core:cactus",
-			"livingdesert:yucca", "default:dry_shrub", "livingdesert:figcactus_trunk",
-			"livingdesert:cactus", "livingdesert:cactus3", "livingdesert:cactus2",
-			"livingdesert:cactus4", "livingdesert:saxaul_trunk",
-			"naturalbiomes:bambooforest_groundgrass",
-			"naturalbiomes:bambooforest_groundgrass2"
-		},
-		min_light = 0,
-		interval = 60,
-		chance = 500,
-		active_object_count = 2,
-		min_height = -20,
-		max_height = 50,
-		day_toggle = false,
-	})
+mobs:spawn({
+	name = "animalworld:scorpion",
+	nodes = {"default:desert_sand", "mcl_core:sand", "mcl_core:redsand", "default:desert_sandstone", "default:sandstone", "ethereal:dry_dirt", "ethereal:fiery_dirt", "naturalbiomes:bambooforest_litter", "livingdesert:coldsteppe_ground"},
+	neighbors = {"livingdesert:date_palm_leaves", "mcl_core:deadbush", "mcl_core:cactus", "livingdesert:yucca", "default:dry_shrub", "livingdesert:figcactus_trunk", "livingdesert:cactus", "livingdesert:cactus3", "livingdesert:cactus2", "livingdesert:cactus4", "livingdesert:saxaul_trunk", "naturalbiomes:bambooforest_groundgrass", "naturalbiomes:bambooforest_groundgrass2"},
+	min_light = 0,
+	interval = 60,
+	chance = 500, -- 15000
+	active_object_count = 2,
+	min_height = -20,
+	max_height = 50,
+	day_toggle = false,
+})
 end
-
 
 mobs:register_egg("animalworld:scorpion", S("Scorpion"), "ascorpion.png")

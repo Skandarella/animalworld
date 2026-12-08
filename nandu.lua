@@ -1,9 +1,9 @@
-
 local S = minetest.get_translator("animalworld")
 local random = math.random
 
+
 mobs:register_mob("animalworld:nandu", {
-	stepheight = 0.6, -- higher lets the engine lift it over fences (1 node high)
+stepheight = 1,
 	type = "animal",
 	passive = false,
 	attack_type = "dogfight",
@@ -18,37 +18,20 @@ mobs:register_mob("animalworld:nandu", {
 	collisionbox = {-0.4, -0.01, -0.3, 0.4, 0.8, 0.4},
 	visual = "mesh",
 	mesh = "Nandu.b3d",
-	textures = animalworld.multiply_texture("texturenandu.png", 16),
-	child_texture = animalworld.multiply_texture("texturenandu.png", 16),
+	textures = {
+		{"texturenandu.png"}, -- white
+		{"texturenandu.png"},
+		{"texturenandu.png"},
+	},
+	child_texture = {
+		{"texturenandubaby.png"},
+	},
 	makes_footstep_sound = true,
 	walk_velocity = 0.7,
 	run_velocity = 3,
-	stay_near = {
-		{
-			"people:feeder", "mcl_flowers:tallgrass", "mcl_flowers:tulip_red",
-			"mcl_flowers:sunflower", "mcl_flowers:poppy", "flowers:tulip_black",
-			"flowers:chrysanthemum_green", "flowers:geranium", "flowers:dandelion_white",
-			"default:grass_1", "marinara:reed_bundle", "naturalbiomes:reed_bundle",
-			"farming:straw", "naturalbiomes:bushland_grass",
-			"naturalbiomes:bushland_grass2", "naturalbiomes:bushland_grass3",
-			"naturalbiomes:bushland_grass4"
-		}, 5
-	},
+        stay_near = {{"people:feeder", "mcl_flowers:tallgrass", "mcl_flowers:tulip_red", "mcl_flowers:sunflower", "mcl_flowers:poppy", "flowers:tulip_black", "flowers:chrysanthemum_green", "flowers:geranium", "flowers:dandelion_white", "default:grass_1", "marinara:reed_bundle", "naturalbiomes:reed_bundle", "farming:straw", "naturalbiomes:bushland_grass", "naturalbiomes:bushland_grass2", "naturalbiomes:bushland_grass3", "naturalbiomes:bushland_grass4"}, 5},
 	runaway = true,
-	runaway_from = {
-		"animalworld:bear", "animalworld:crocodile", "animalworld:tiger",
-		"animalworld:spider", "animalworld:spidermale", "animalworld:shark",
-		"animalworld:hyena", "animalworld:kobra", "animalworld:monitor",
-		"animalworld:snowleopard", "animalworld:volverine",
-		"livingfloatlands:deinotherium", "livingfloatlands:carnotaurus",
-		"livingfloatlands:lycaenops", "livingfloatlands:smilodon",
-		"livingfloatlands:tyrannosaurus", "livingfloatlands:velociraptor",
-		"animalworld:divingbeetle", "animalworld:scorpion", "animalworld:polarbear",
-		"animalworld:leopardseal", "animalworld:stellerseagle", "animalworld:wolf",
-		"animalworld:panda", "animalworld:stingray", "marinaramobs:jellyfish",
-		"marinaramobs:octopus", "livingcavesmobs:biter",
-		"livingcavesmobs:flesheatingbacteria"
-	},
+        runaway_from = {"animalworld:bear", "animalworld:crocodile", "animalworld:tiger", "animalworld:spider", "animalworld:spidermale", "animalworld:shark", "animalworld:hyena", "animalworld:kobra", "animalworld:monitor", "animalworld:snowleopard", "animalworld:volverine", "livingfloatlands:deinotherium", "livingfloatlands:carnotaurus", "livingfloatlands:lycaenops", "livingfloatlands:smilodon", "livingfloatlands:tyrannosaurus", "livingfloatlands:velociraptor", "animalworld:divingbeetle", "animalworld:scorpion", "animalworld:polarbear", "animalworld:leopardseal", "animalworld:stellerseagle", "animalworld:wolf", "animalworld:panda", "animalworld:stingray", "marinaramobs:jellyfish", "marinaramobs:octopus", "livingcavesmobs:biter", "livingcavesmobs:flesheatingbacteria"},
 	drops = {
 		{name = "animalworld:chicken_raw", chance = 1, min = 1, max = 1},
 		{name = "animalworld:chicken_feather", chance = 1, min = 0, max = 2},
@@ -78,16 +61,7 @@ mobs:register_mob("animalworld:nandu", {
 		die_rotate = true,
 	},
 	follow = {
-		"farming:seed_wheat", "mcl_farming:wheat_seeds", "farming:seed_cotton",
-		"farming:seed_barley", "farming:seed_oat", "farming:seed_rye", "farming:corn_cob",
-		"farming:seed_hemp", "farming:seed_barley", "farming:seed_oat",
-		"farming:seed_cotton", "farming:seed_sunflower", "farming:seed_wheat",
-		"farming:seed_rye", "naturalbiomes:hazelnut", "naturalbiomes:hazelnut_cracked",
-		"farming:sunflower_seeds_toasted", "livingfloatlands:roasted_pine_nuts",
-		"livingfloatlands:giantforest_oaknut_cracked",
-		"livingfloatlands:coldsteppe_pine3_pinecone",
-		"livingfloatlands:coldsteppe_pine_pinecone",
-		"livingfloatlands:coldsteppe_pine2_pinecone"
+		"farming:seed_wheat", "mcl_farming:wheat_seeds", "farming:seed_cotton", "farming:seed_barley", "farming:seed_oat", "farming:seed_rye", "farming:corn_cob", "farming:seed_hemp", "farming:seed_barley", "farming:seed_oat", "farming:seed_cotton", "farming:seed_sunflower", "farming:seed_wheat", "farming:seed_rye", "naturalbiomes:hazelnut", "naturalbiomes:hazelnut_cracked", "farming:sunflower_seeds_toasted", "livingfloatlands:roasted_pine_nuts", "livingfloatlands:giantforest_oaknut_cracked", "livingfloatlands:coldsteppe_pine3_pinecone", "livingfloatlands:coldsteppe_pine_pinecone", "livingfloatlands:coldsteppe_pine2_pinecone"
 	},
 	view_range = 10,
 
@@ -99,43 +73,51 @@ mobs:register_mob("animalworld:nandu", {
 	end,
 
 	do_custom = function(self, dtime)
-		animalworld.respect_fences(self)
 
 		self.egg_timer = (self.egg_timer or 0) + dtime
-		if self.egg_timer < 10 then return end
+		if self.egg_timer < 10 then
+			return
+		end
 		self.egg_timer = 0
 
-		if self.child or math.random(1, 100) > 1 then return end
+		if self.child
+		or math.random(1, 100) > 1 then
+			return
+		end
 
 		local pos = self.object:get_pos()
 
-		minetest.add_item(pos, "animalworld:egg")
+		minetest.add_item(pos, "mobs:egg")
 
-		minetest.sound_play("default_place_node_hard",
-				{pos = pos, max_hear_distance = 5}, true)
+		minetest.sound_play("default_place_node_hard", {
+			pos = pos,
+			gain = 1.0,
+			max_hear_distance = 5,
+		})
 	end,
 })
 
 
+local spawn_on = {"mcl_core:dirt_with_grass", "default:dirt_with_grass"}
+
+if minetest.get_modpath("ethereal") then
+	spawn_on = {"ethereal:bamboo_dirt", "ethereal:prairie_dirt", "default:dirt_with_grass", "naturalbiomes:bushland_bushlandlitter"}
+end
+
+
 if not mobs.custom_spawn_animalworld then
-	mobs:spawn({
-		name = "animalworld:nandu",
-		nodes = {
-			"mcl_core:dirt_with_grass", "default:dirt_with_grass",
-			"ethereal:prairie_dirt", "ethereal:bamboo_dirt",
-			"naturalbiomes:bushland_bushlandlitter"
-		}, 
-		neighbors = {
-			"group:grass", "group:normal_grass", "mcl_flowers:tallgrass",
-			"mcl_flowers:tulip_red", "mcl_flowers:sunflower", "mcl_flowers:poppy"
-		}, 
-		min_light = 14,
-		interval = 60,
-		chance = 2000,
-		active_object_count = 3,
-		min_height = 10,
-		max_height = 40,
-		day_toggle = true,
+mobs:spawn({
+	name = "animalworld:nandu",
+	nodes = {"mcl_core:dirt_with_grass", "default:dirt_with_grass"}, 
+	neighbors = {"group:grass", "group:normal_grass", "mcl_flowers:tallgrass", "mcl_flowers:tulip_red", "mcl_flowers:sunflower", "mcl_flowers:poppy"}, 
+	min_light = 14,
+	interval = 60,
+	chance = 2000, -- 15000
+	active_object_count = 3,
+	min_height = 10,
+	max_height = 40,
+	day_toggle = true,
+
 
 		on_spawn = function(self, pos)
 
@@ -149,6 +131,8 @@ if not mobs.custom_spawn_animalworld then
 				-- min herd of 3
 				local iter = math.min(#nods, 3)
 
+-- print("--- nandu at", minetest.pos_to_string(pos), iter)
+
 				for n = 1, iter do
 
 					local pos2 = nods[random(#nods)]
@@ -158,7 +142,8 @@ if not mobs.custom_spawn_animalworld then
 
 					if minetest.get_node(pos2).name == "air" then
 
-						mobs:add_mob(pos2, {name = "animalworld:nandu", child = kid})
+						mobs:add_mob(pos2, {
+							name = "animalworld:nandu", child = kid})
 					end
 				end
 			end
@@ -170,13 +155,16 @@ end
 mobs:register_egg("animalworld:nandu", ("Nandu"), "anandu.png", 0)
 
 
+mobs:alias_mob("animalworld:andu", "animalworld:nandu") -- compatibility
+
+
 -- egg entity
 
 mobs:register_arrow("animalworld:egg_entity", {
 	visual = "sprite",
 	visual_size = {x=.5, y=.5},
 	textures = {"mobs_chicken_egg.png"},
-	velocity = 6, physical = true,
+	velocity = 6,
 
 	hit_player = function(self, player)
 		player:punch(minetest.get_player_by_name(self.playername) or self.object, 1.0, {
@@ -194,7 +182,9 @@ mobs:register_arrow("animalworld:egg_entity", {
 
 	hit_node = function(self, pos, node)
 
-		if math.random(1, 10) > 1 then return end
+		if math.random(1, 10) > 1 then
+			return
+		end
 
 		pos.y = pos.y + 1
 
@@ -206,22 +196,31 @@ mobs:register_arrow("animalworld:egg_entity", {
 			return
 		end
 
-		-- eggs laid by another bird carry its name (item meta "hatch")
-		local hatch = self.hatch
+		local mob = minetest.add_entity(pos, "animalworld:nandu")
+		local ent2 = mob:get_luaentity()
 
-		if not hatch or not hatch:find("^animalworld:")
-		or not minetest.registered_entities[hatch] then
-			hatch = "animalworld:nandu"
-		end
-
-		mobs:add_mob(pos, {
-			name = hatch,
-			child = true,
-			owner = self.playername,
-			ignore_count = true -- ignores mob count per map area
+		mob:set_properties({
+			textures = ent2.child_texture[1],
+			visual_size = {
+				x = ent2.base_size.x / 2,
+				y = ent2.base_size.y / 2
+			},
+			collisionbox = {
+				ent2.base_colbox[1] / 2,
+				ent2.base_colbox[2] / 2,
+				ent2.base_colbox[3] / 2,
+				ent2.base_colbox[4] / 2,
+				ent2.base_colbox[5] / 2,
+				ent2.base_colbox[6] / 2
+			},
 		})
+
+		ent2.child = true
+		ent2.tamed = true
+		ent2.owner = self.playername
 	end
 })
+
 
 -- egg throwing item
 
@@ -234,7 +233,10 @@ local mobs_shoot_egg = function (item, player, pointed_thing)
 	local playerpos = player:get_pos()
 
 	minetest.sound_play("default_place_node_hard", {
-			pos = playerpos, max_hear_distance = 5}, true)
+		pos = playerpos,
+		gain = 1.0,
+		max_hear_distance = 5,
+	})
 
 	local obj = minetest.add_entity({
 		x = playerpos.x,
@@ -248,13 +250,13 @@ local mobs_shoot_egg = function (item, player, pointed_thing)
 	ent.velocity = egg_VELOCITY -- needed for api internal timing
 	ent.switch = 1 -- needed so that egg doesn't despawn straight away
 
-	obj:set_velocity({
+	obj:setvelocity({
 		x = dir.x * egg_VELOCITY,
 		y = dir.y * egg_VELOCITY,
 		z = dir.z * egg_VELOCITY
 	})
 
-	obj:set_acceleration({
+	obj:setacceleration({
 		x = dir.x * -3,
 		y = -egg_GRAVITY,
 		z = dir.z * -3
@@ -264,16 +266,13 @@ local mobs_shoot_egg = function (item, player, pointed_thing)
 	local ent2 = obj:get_luaentity()
 	ent2.playername = player:get_player_name()
 
-	-- and the bird that hatches from it
-	ent2.hatch = item:get_meta():get_string("hatch")
-
 	item:take_item()
 
 	return item
 end
 
--- egg
 
+-- egg
 minetest.register_node(":animalworld:egg", {
 	description = S("Bird Egg"),
 	tiles = {"mobs_chicken_egg.png"},
@@ -286,7 +285,8 @@ minetest.register_node(":animalworld:egg", {
 	is_ground_content = true,
 	sunlight_propagates = true,
 	selection_box = {
-		type = "fixed", fixed = {-0.2, -0.5, -0.2, 0.2, 0, 0.2}
+		type = "fixed",
+		fixed = {-0.2, -0.5, -0.2, 0.2, 0, 0.2}
 	},
 	groups = {food_egg = 1, snappy = 2, swordy = 1, handy = 1, dig_immediate = 3},
 	_mcl_hardness = 0.8,
@@ -295,31 +295,12 @@ minetest.register_node(":animalworld:egg", {
 		if placer:is_player() then
 			minetest.set_node(pos, {name = "animalworld:egg", param2 = 1})
 		end
-
-		-- keep the bird that hatches from it (set_node clears the node meta)
-		local imeta = itemstack:get_meta()
-
-		if imeta:get_string("hatch") ~= "" then
-			local meta = minetest.get_meta(pos)
-			meta:set_string("hatch", imeta:get_string("hatch"))
-			meta:set_string("description", imeta:get_string("description"))
-		end
-	end,
-	preserve_metadata = function(pos, oldnode, oldmeta, drops)
-		if not oldmeta.hatch or oldmeta.hatch == "" then return end
-
-		for _, stack in ipairs(drops) do
-			if stack:get_name() == "animalworld:egg" then
-				stack:get_meta():set_string("hatch", oldmeta.hatch)
-				stack:get_meta():set_string("description", oldmeta.description or "")
-			end
-		end
 	end,
 	on_use = mobs_shoot_egg
 })
 
--- fried egg
 
+-- fried egg
 minetest.register_craftitem(":animalworld:chicken_egg_fried", {
 	description = S("Fried Egg"),
 	inventory_image = "animalworld_chicken_egg_fried.png",
@@ -334,7 +315,6 @@ minetest.register_craft({
 })
 
 -- raw chicken
-
 minetest.register_craftitem(":animalworld:chicken_raw", {
 description = S("Raw Birdmeat"),
 	inventory_image = "animalworld_chicken_raw.png",
@@ -343,7 +323,6 @@ description = S("Raw Birdmeat"),
 })
 
 -- cooked chicken
-
 minetest.register_craftitem(":animalworld:chicken_cooked", {
 description = S("Cooked Birdmeat"),
 	inventory_image = "animalworld_chicken_cooked.png",
@@ -358,11 +337,10 @@ minetest.register_craft({
 })
 
 -- feather
-
 minetest.register_craftitem(":animalworld:chicken_feather", {
 	description = S("Feather"),
 	inventory_image = "animalworld_chicken_feather.png",
-	groups = {flammable = 2, feather = 1},
+	groups = {flammable = 2},
 })
 
 minetest.register_craft({

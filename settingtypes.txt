@@ -2,8 +2,3 @@
 animalworld.trophies (Load Animal Trophies) bool true
 
 animalworld.tundravegetation (Load Tundra Vegetation) bool true
-
-# monster: the dangerous animals (wolf, bear, shark, spider...) cannot be tamed and are removed
-# with only_peaceful_mobs. animal: they can be tamed (fed 4 times) with food that matches
-# their diet: farming food, raw meat or raw fish.
-animalworld.dangerous_animals (Dangerous animals type) enum monster monster,animal

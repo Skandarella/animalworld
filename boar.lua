@@ -1,10 +1,8 @@
-
 local S = minetest.get_translator("animalworld")
 local random = math.random
 
 mobs:register_mob("animalworld:boar", {
-	stepheight = 0.6, -- higher lets the engine lift it over fences (1 node high)
-	do_custom = animalworld.respect_fences, -- no landing on fences after a jump
+	stepheight = 1,
 	type = "animal",
 	passive = false,
 	attack_type = "dogfight",
@@ -19,7 +17,9 @@ mobs:register_mob("animalworld:boar", {
 	collisionbox = {-0.5, -0.01, -0.5, 0.5, 0.95, 0.5},
 	visual = "mesh",
 	mesh = "Boar.b3d",
-	textures = animalworld.multiply_texture("textureboar.png", 8),
+	textures = {
+		{"textureboar.png"},
+	},
 	makes_footstep_sound = true,
 	sounds = {
 		random = "animalworld_boar",
@@ -29,24 +29,8 @@ mobs:register_mob("animalworld:boar", {
 	run_velocity = 2,
 	jump = false,
 	pushable = true,
-	stay_near = {
-		{
-			"people:feeder", "default:fern_1", "default:fern_2", "marinara:reed_bundle",
-			"naturalbiomes:reed_bundle", "farming:straw"
-		}, 5
-	},
-	follow = {
-		"default:apple", "mcl_farming:beetroot_item", "mcl_farming:carrot_item",
-		"mcl_farming:melon_item", "mcl_farming:potato_item", "mcl_farming:pumpkin_item",
-		"mcl_farming:wheat_item", "mcl_farming:sweet_berry", "mcl_farming:mushroom_red",
-		"mcl_farming:mushroom_brown", "farming:potato", "ethereal:banana_bread",
-		"farming:melon_slice", "farming:carrot", "farming:seed_rice", "farming:corn",
-		"naturalbiomes:hazelnut", "livingfloatlands:giantforest_oaknut",
-		"farming:corn_cob", "farming:seed_barley", "farming:seed_oat",
-		"farming:pumpkin_8", "livingfloatlands:giantforest_oaknut",
-		"farming:baked_potato", "farming:sunflower_bread", "farming:pumpkin_bread",
-		"farming:bread_multigrain", "farming:spanish_potatoes"
-	},
+        stay_near = {{"people:feeder", "default:fern_1", "default:fern_2", "marinara:reed_bundle", "naturalbiomes:reed_bundle", "farming:straw"}, 5},
+	follow = {"default:apple", "mcl_farming:beetroot_item", "mcl_farming:carrot_item", "mcl_farming:melon_item", "mcl_farming:potato_item", "mcl_farming:pumpkin_item", "mcl_farming:wheat_item", "mcl_farming:sweet_berry", "mcl_farming:mushroom_red", "mcl_farming:mushroom_brown", "farming:potato", "ethereal:banana_bread", "farming:melon_slice", "farming:carrot", "farming:seed_rice", "farming:corn", "naturalbiomes:hazelnut", "livingfloatlands:giantforest_oaknut", "farming:corn_cob", "farming:seed_barley", "farming:seed_oat", "farming:pumpkin_8", "livingfloatlands:giantforest_oaknut", "farming:baked_potato", "farming:sunflower_bread", "farming:pumpkin_bread", "farming:bread_multigrain", "farming:spanish_potatoes"},
 	view_range = 6,
 	replace_rate = 10,
 	replace_what = {"farming:soil", "farming:soil_wet"},
@@ -68,13 +52,13 @@ mobs:register_mob("animalworld:boar", {
 		walk_end = 200,
 		punch_start = 200,
 		punch_end = 300,
+
 		die_start = 200,
 		die_end = 300,
 		die_speed = 50,
 		die_loop = false,
 		die_rotate = true,
 	},
-
 	on_rightclick = function(self, clicker)
 
 		if mobs:feed_tame(self, clicker, 8, true, true) then return end
@@ -83,47 +67,42 @@ mobs:register_mob("animalworld:boar", {
 	end,
 })
 
-
-local spawn_on = {
-	"mcl_core:podzol", "mcl_core:dirt_with_grass", "default:dirt_with_coniferous_litter"
-}
+local spawn_on = {"mcl_core:dirt_with_grass", "default:dirt_with_coniferous_litter"}
 
 if minetest.get_mapgen_setting("mg_name") ~= "v6" then
-	table.insert(spawn_on, "default:dirt_with_dry_grass")
+	spawn_on = {"mcl_core:dirt_with_grass", "default:dirt_with_dry_grass", "default:dirt_with_coniferous_litter"}
 end
 
 if minetest.get_modpath("ethereal") then
-	table.insert(spawn_on, "ethereal:mushroom_dirt")
-	table.insert(spawn_on, "ethereal:bamboo_dirt")
-	table.insert(spawn_on, "ethereal:gray_dirt")
+	spawn_on = {"ethereal:mushroom_dirt", "ethereal:bamboo_dirt", "ethereal:green_dirt", "ethereal:mushroom"}
 end
 
 if not mobs.custom_spawn_animal then
-	mobs:spawn({
-		name = "animalworld:boar",
-		nodes = spawn_on,
-		neighbors = {
-			"default:fern_1", "default:fern_2", "mcl_flowers:double:fern",
-			"mcl_flowers:fern"
-		},
-		min_light = 0,
-		interval = 60,
-		chance = 2000,
-		active_object_count = 2,
-		min_height = 1,
-		max_height = 80,
-		day_toggle = true,
+mobs:spawn({
+	name = "animalworld:boar",
+	nodes = {"mcl_core:podzol", "default:dirt_with_conifrous_litter", "default:dirt_gray", "mcl_core:dirt_with_grass"},
+	neighbors = {"default:fern_1", "default:fern_2", "mcl_flowers:double:fern", "mcl_flowers:fern"},
+	min_light = 0,
+	interval = 60,
+	chance = 2000, -- 15000
+	active_object_count = 2,
+	min_height = 1,
+	max_height = 80,
+	day_toggle = true,
 
 		on_spawn = function(self, pos)
 
 			local nods = minetest.find_nodes_in_area_under_air(
 				{x = pos.x - 4, y = pos.y - 3, z = pos.z - 4},
-				{x = pos.x + 4, y = pos.y + 3, z = pos.z + 4}, {"group:soil"})
+				{x = pos.x + 4, y = pos.y + 3, z = pos.z + 4},
+				{"default:dirt_with_coniferous_litter", "default:dirt_gray"})
 
 			if nods and #nods > 0 then
 
 				-- min herd of 2
 				local iter = math.min(#nods, 2)
+
+-- print("--- boar at", minetest.pos_to_string(pos), iter)
 
 				for n = 1, iter do
 
@@ -134,7 +113,8 @@ if not mobs.custom_spawn_animal then
 
 					if minetest.get_node(pos2).name == "air" then
 
-						mobs:add_mob(pos2, {name = "animalworld:boar", child = kid})
+						mobs:add_mob(pos2, {
+							name = "animalworld:boar", child = kid})
 					end
 				end
 			end
@@ -142,8 +122,10 @@ if not mobs.custom_spawn_animal then
 	})
 end
 
-
 mobs:register_egg("animalworld:boar", S("Boar"), "aboar.png")
+
+
+mobs:alias_mob("animalworld:boar", "animalworld:boar") -- compatibility
 
 
 -- raw porkchop
